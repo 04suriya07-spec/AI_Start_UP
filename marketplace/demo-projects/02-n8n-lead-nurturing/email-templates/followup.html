@@ -1,0 +1,129 @@
+<!-- Subject line suggestion: "Still thinking it over, {{first_name}}?" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow-up Email</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f4f6f9; color: #333; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #0f3460 0%, #533483 100%); padding: 36px 48px; }
+    .header-inner { display: flex; align-items: center; gap: 16px; }
+    .header-icon { font-size: 32px; }
+    .header h1 { color: #fff; font-size: 22px; font-weight: 700; }
+    .header p { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 4px; }
+    .body { padding: 40px 48px; }
+    .greeting { font-size: 18px; font-weight: 600; color: #1a1a2e; margin-bottom: 16px; }
+    .intro { font-size: 15px; line-height: 1.7; color: #555; margin-bottom: 28px; }
+    .social-proof { margin-bottom: 32px; }
+    .social-proof h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: #888; font-weight: 700; margin-bottom: 16px; }
+    .testimonial { background: #fafafa; border: 1px solid #eee; border-radius: 10px; padding: 20px; margin-bottom: 12px; }
+    .testimonial:last-child { margin-bottom: 0; }
+    .testimonial-text { font-size: 14px; color: #444; line-height: 1.6; font-style: italic; margin-bottom: 12px; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .av-blue { background: #4f46e5; }
+    .av-green { background: #059669; }
+    .av-orange { background: #d97706; }
+    .author-info .name { font-size: 13px; font-weight: 600; color: #1a1a2e; }
+    .author-info .company { font-size: 12px; color: #888; }
+    .cta-section { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border-radius: 10px; padding: 28px; text-align: center; margin-bottom: 28px; }
+    .cta-section p { color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 16px; line-height: 1.5; }
+    .cta-btn { display: inline-block; background: #fff; color: #4f46e5; text-decoration: none; padding: 12px 32px; border-radius: 8px; font-size: 14px; font-weight: 700; }
+    .cta-sub { margin-top: 10px; font-size: 12px; color: rgba(255,255,255,0.6); }
+    .closing { font-size: 15px; color: #555; line-height: 1.7; }
+    .signature { margin-top: 20px; }
+    .sig-name { font-weight: 600; color: #1a1a2e; font-size: 15px; }
+    .sig-title { font-size: 13px; color: #888; }
+    .footer { background: #f8f9fb; border-top: 1px solid #eee; padding: 24px 48px; text-align: center; }
+    .footer p { font-size: 12px; color: #aaa; line-height: 1.6; }
+    .footer a { color: #4f46e5; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="header-inner">
+        <span class="header-icon">👋</span>
+        <div>
+          <h1>Following up, {{first_name}}</h1>
+          <p>Checking in from my earlier email</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <p class="greeting">Hey {{first_name}},</p>
+      <p class="intro">
+        I sent you an email a few days ago about how we're helping companies like <strong>{{company}}</strong> automate repetitive workflows — wanted to check if it landed in the right inbox or got lost in the shuffle.
+      </p>
+      <p class="intro" style="margin-top: -16px;">
+        Either way, I thought you might find it useful to see what a few of our customers have to say:
+      </p>
+
+      <div class="social-proof">
+        <h3>What customers say</h3>
+
+        <div class="testimonial">
+          <p class="testimonial-text">"We cut our lead response time from 4 hours to under 5 minutes. The ROI in the first month alone covered a full year of the subscription."</p>
+          <div class="testimonial-author">
+            <div class="avatar av-blue">SR</div>
+            <div class="author-info">
+              <p class="name">Sarah R.</p>
+              <p class="company">VP of Sales · TechFlow Inc.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <p class="testimonial-text">"I was skeptical at first — we'd tried other automation tools. This one actually worked. Setup took one afternoon, and it's been running on autopilot ever since."</p>
+          <div class="testimonial-author">
+            <div class="avatar av-green">MK</div>
+            <div class="author-info">
+              <p class="name">Marcus K.</p>
+              <p class="company">Founder · GrowthBase</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <p class="testimonial-text">"Our team saves about 12 hours per week on manual data entry alone. That's time we've reinvested into actually closing deals."</p>
+          <div class="testimonial-author">
+            <div class="avatar av-orange">JP</div>
+            <div class="author-info">
+              <p class="name">Jamie P.</p>
+              <p class="company">Operations Lead · Meridian Co.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <p>I'd love to show you exactly what this could look like for {{company}}. It takes 15 minutes — and if it's not a fit, I'll tell you honestly.</p>
+        <a href="https://calendly.com/your-link" class="cta-btn">See a Live Demo</a>
+        <p class="cta-sub">Pick a time that works for you — no commitment</p>
+      </div>
+
+      <p class="closing">
+        If now isn't the right time, no worries at all — just let me know and I'll follow up when the timing is better.
+      </p>
+
+      <div class="signature">
+        <p class="sig-name">Alex Johnson</p>
+        <p class="sig-title">Head of Growth · Your Company</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>
+        You're receiving this because you signed up at yourcompany.com.<br />
+        <a href="{{unsubscribe_url}}">Unsubscribe</a> &nbsp;·&nbsp;
+        <a href="{{privacy_url}}">Privacy Policy</a><br />
+        123 Main Street, San Francisco, CA 94105
+      </p>
+    </div>
+  </div>
+</body>
+</html>

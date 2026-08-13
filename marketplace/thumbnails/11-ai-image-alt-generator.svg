@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0a2e"/>
+      <stop offset="50%" style="stop-color:#2d0a4e"/>
+      <stop offset="100%" style="stop-color:#1a0a3e"/>
+    </linearGradient>
+    <linearGradient id="imageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d1f6e"/>
+      <stop offset="100%" style="stop-color:#1a1245"/>
+    </linearGradient>
+    <linearGradient id="magentaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a0f2e"/>
+      <stop offset="100%" style="stop-color:#130a22"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f1e0f"/>
+      <stop offset="100%" style="stop-color:#0a1a0a"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="purpleGlow">
+      <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Background pattern -->
+  <pattern id="stars" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+    <circle cx="25" cy="25" r="0.8" fill="#a855f7" opacity="0.15"/>
+    <circle cx="10" cy="10" r="0.5" fill="#ec4899" opacity="0.12"/>
+    <circle cx="40" cy="40" r="0.5" fill="#a855f7" opacity="0.1"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#stars)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="100" cy="200" r="120" fill="#a855f7" opacity="0.04"/>
+  <circle cx="700" cy="200" r="100" fill="#ec4899" opacity="0.04"/>
+
+  <!-- Sparkle decorations -->
+  <text x="40" y="90" font-size="20" font-family="sans-serif" fill="#a855f7" opacity="0.6">✦</text>
+  <text x="760" y="120" font-size="14" font-family="sans-serif" fill="#ec4899" opacity="0.6">✦</text>
+  <text x="748" y="380" font-size="18" font-family="sans-serif" fill="#c084fc" opacity="0.5">✦</text>
+  <text x="35" y="380" font-size="12" font-family="sans-serif" fill="#f472b6" opacity="0.5">✦</text>
+
+  <!-- Title banner at top -->
+  <text x="400" y="46" font-family="system-ui,sans-serif" font-size="24" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">AI Image Alt Text Generator</text>
+  <text x="400" y="64" font-family="system-ui,sans-serif" font-size="11" fill="#c084fc" text-anchor="middle">Batch process images · WordPress plugin ready · WCAG compliant</text>
+
+  <!-- Image grid (batch processing visual) - top row -->
+  <!-- Image 1 (being processed - active glow) -->
+  <rect x="42" y="82" width="140" height="105" rx="12" fill="url(#imageGrad)" filter="url(#shadow)"/>
+  <rect x="42" y="82" width="140" height="105" rx="12" fill="none" stroke="url(#magentaGrad)" stroke-width="2.5" opacity="0.9"/>
+  <text x="112" y="125" font-family="system-ui,sans-serif" font-size="30" text-anchor="middle">🌄</text>
+  <text x="112" y="155" font-family="system-ui,sans-serif" font-size="8" fill="#a855f7" text-anchor="middle">landscape-hero.jpg</text>
+  <text x="112" y="168" font-family="system-ui,sans-serif" font-size="8" fill="#c084fc" text-anchor="middle">2.4MB · 1920×1080</text>
+  <!-- Processing indicator -->
+  <circle cx="112" cy="83" r="10" fill="url(#magentaGrad)" filter="url(#purpleGlow)"/>
+  <text x="112" y="88" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle">⚡</text>
+
+  <!-- Image 2 -->
+  <rect x="196" y="82" width="140" height="105" rx="12" fill="url(#imageGrad)" opacity="0.8" filter="url(#shadow)"/>
+  <rect x="196" y="82" width="140" height="105" rx="12" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+  <text x="266" y="125" font-family="system-ui,sans-serif" font-size="30" text-anchor="middle">👩‍💻</text>
+  <text x="266" y="155" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">team-photo.png</text>
+  <text x="266" y="168" font-family="system-ui,sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">1.1MB · 1280×854</text>
+  <circle cx="266" cy="83" r="10" fill="#10b981" opacity="0.9"/>
+  <text x="266" y="88" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle">✓</text>
+
+  <!-- Image 3 -->
+  <rect x="350" y="82" width="140" height="105" rx="12" fill="url(#imageGrad)" opacity="0.7" filter="url(#shadow)"/>
+  <rect x="350" y="82" width="140" height="105" rx="12" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.4"/>
+  <text x="420" y="125" font-family="system-ui,sans-serif" font-size="30" text-anchor="middle">🏙</text>
+  <text x="420" y="155" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">product-shot.jpg</text>
+  <text x="420" y="168" font-family="system-ui,sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">890KB · 800×600</text>
+  <circle cx="420" cy="83" r="10" fill="#10b981" opacity="0.9"/>
+  <text x="420" y="88" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle">✓</text>
+
+  <!-- Image 4 -->
+  <rect x="504" y="82" width="140" height="105" rx="12" fill="url(#imageGrad)" opacity="0.5" filter="url(#shadow)"/>
+  <rect x="504" y="82" width="140" height="105" rx="12" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.3"/>
+  <text x="574" y="125" font-family="system-ui,sans-serif" font-size="30" text-anchor="middle">📊</text>
+  <text x="574" y="155" font-family="system-ui,sans-serif" font-size="8" fill="#4b5563" text-anchor="middle">chart-q2.png</text>
+  <text x="574" y="168" font-family="system-ui,sans-serif" font-size="8" fill="#374151" text-anchor="middle">450KB · 640×480</text>
+  <circle cx="574" cy="83" r="10" fill="#6b7280" opacity="0.5"/>
+  <text x="574" y="88" font-family="system-ui,sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">⌛</text>
+
+  <!-- Image 5 (queued) -->
+  <rect x="658" y="82" width="100" height="105" rx="12" fill="url(#imageGrad)" opacity="0.3" filter="url(#shadow)"/>
+  <rect x="658" y="82" width="100" height="105" rx="12" fill="none" stroke="#374151" stroke-width="1" opacity="0.4"/>
+  <text x="708" y="134" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle" fill="#4b5563">+24</text>
+  <text x="708" y="152" font-family="system-ui,sans-serif" font-size="8" fill="#4b5563" text-anchor="middle">queued</text>
+
+  <!-- Big arrow from images to text -->
+  <line x1="400" y1="206" x2="400" y2="228" stroke="url(#magentaGrad)" stroke-width="3" opacity="0.8"/>
+  <polygon points="394,224 400,234 406,224" fill="#a855f7" opacity="0.9"/>
+  <text x="450" y="222" font-family="system-ui,sans-serif" font-size="10" fill="#c084fc">OpenAI Vision API</text>
+
+  <!-- Alt text output panel -->
+  <rect x="42" y="238" width="716" height="130" rx="14" fill="url(#panelGrad)" filter="url(#shadow)"/>
+  <rect x="42" y="238" width="716" height="130" rx="14" fill="none" stroke="#a855f7" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Panel header -->
+  <text x="62" y="260" font-family="system-ui,sans-serif" font-size="11" fill="#c084fc" font-weight="700">✦ Generated Alt Text</text>
+  <rect x="600" y="248" width="70" height="20" rx="10" fill="#10b981" opacity="0.25"/>
+  <rect x="600" y="248" width="70" height="20" rx="10" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="635" y="262" font-family="system-ui,sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">WCAG AA</text>
+  <rect x="680" y="248" width="66" height="20" rx="10" fill="#a855f7" opacity="0.2"/>
+  <rect x="680" y="248" width="66" height="20" rx="10" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+  <text x="713" y="262" font-family="system-ui,sans-serif" font-size="9" fill="#c084fc" text-anchor="middle">SEO Rich</text>
+  <line x1="58" y1="268" x2="742" y2="268" stroke="#a855f7" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Alt text entries -->
+  <!-- Entry 1 (active) -->
+  <rect x="58" y="274" width="680" height="34" rx="8" fill="#2d0a4e" opacity="0.5"/>
+  <rect x="58" y="274" width="680" height="34" rx="8" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.6"/>
+  <text x="72" y="289" font-family="system-ui,sans-serif" font-size="9" fill="#c084fc" font-weight="600">landscape-hero.jpg →</text>
+  <text x="184" y="289" font-family="system-ui,sans-serif" font-size="9" fill="#e2e8f0">"Panoramic mountain landscape at golden hour sunset with orange and pink clouds reflecting on alpine lake"</text>
+  <rect x="668" y="280" width="60" height="14" rx="7" fill="#a855f7" opacity="0.2"/>
+  <text x="698" y="290" font-family="system-ui,sans-serif" font-size="8" fill="#c084fc" text-anchor="middle">99 chars</text>
+  <text x="72" y="302" font-family="system-ui,sans-serif" font-size="8" fill="#7c3aed">SEO keywords: landscape, mountain, sunset, alpine, lake  ✓</text>
+
+  <!-- Entry 2 -->
+  <rect x="58" y="314" width="680" height="24" rx="8" fill="#1a0f2e" opacity="0.4"/>
+  <text x="72" y="330" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8" font-weight="600">team-photo.png →</text>
+  <text x="174" y="330" font-family="system-ui,sans-serif" font-size="9" fill="#9ca3af">"Female software engineer working at computer with dual monitors showing code, professional office environment"</text>
+
+  <!-- Entry 3 -->
+  <rect x="58" y="344" width="680" height="24" rx="8" fill="#1a0f2e" opacity="0.3"/>
+  <text x="72" y="360" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280" font-weight="600">product-shot.jpg →</text>
+  <text x="178" y="360" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">"White ceramic coffee mug on wooden desk with laptop keyboard in background, lifestyle product photography"</text>
+
+  <!-- WordPress badge and stats row -->
+  <rect x="42" y="384" width="716" height="32" rx="10" fill="#1a0a2e" opacity="0.7"/>
+  <rect x="42" y="384" width="716" height="32" rx="10" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.2"/>
+
+  <!-- WP indicator -->
+  <rect x="58" y="392" width="94" height="16" rx="8" fill="#21759b" opacity="0.3"/>
+  <rect x="58" y="392" width="94" height="16" rx="8" fill="none" stroke="#21759b" stroke-width="1" opacity="0.5"/>
+  <text x="105" y="404" font-family="system-ui,sans-serif" font-size="8" fill="#7dd3fc" text-anchor="middle">WordPress Plugin</text>
+
+  <text x="168" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">|</text>
+  <text x="178" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">28 images processed</text>
+  <text x="316" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">|</text>
+  <text x="326" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#10b981">✓ 3 done</text>
+  <text x="390" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#f59e0b">⌛ 25 queued</text>
+  <text x="500" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">|</text>
+  <text x="510" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Avg 0.8s/image</text>
+  <text x="630" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">|</text>
+  <text x="640" y="404" font-family="system-ui,sans-serif" font-size="9" fill="#a855f7">✦ Auto-update posts</text>
+
+  <!-- Badges -->
+  <rect x="220" y="422" width="100" height="20" rx="10" fill="#a855f7" opacity="0.2"/>
+  <rect x="220" y="422" width="100" height="20" rx="10" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.6"/>
+  <text x="270" y="436" font-family="system-ui,sans-serif" font-size="9" fill="#c084fc" text-anchor="middle">OpenAI Vision</text>
+
+  <rect x="328" y="422" width="90" height="20" rx="10" fill="#21759b" opacity="0.2"/>
+  <rect x="328" y="422" width="90" height="20" rx="10" fill="none" stroke="#21759b" stroke-width="1" opacity="0.5"/>
+  <text x="373" y="436" font-family="system-ui,sans-serif" font-size="9" fill="#7dd3fc" text-anchor="middle">WordPress</text>
+
+  <rect x="426" y="422" width="80" height="20" rx="10" fill="#10b981" opacity="0.2"/>
+  <rect x="426" y="422" width="80" height="20" rx="10" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="466" y="436" font-family="system-ui,sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">Batch Mode</text>
+
+  <rect x="514" y="422" width="76" height="20" rx="10" fill="#6366f1" opacity="0.2"/>
+  <rect x="514" y="422" width="76" height="20" rx="10" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5"/>
+  <text x="552" y="436" font-family="system-ui,sans-serif" font-size="9" fill="#a5b4fc" text-anchor="middle">Python</text>
+</svg>

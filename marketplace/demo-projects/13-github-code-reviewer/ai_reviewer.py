@@ -1,0 +1,163 @@
+"""
+AI code reviewer using OpenAI GPT-4o.
+Reviews code diffs for security, bugs, performance, and style issues.
+"""
+
+import json
+import re
+from typing import Optional
+
+from openai import OpenAI
+import config
+
+client = OpenAI()
+
+REVIEW_SYSTEM_PROMPT = """You are an expert code reviewer with deep knowledge of software engineering best practices.
+Review code diffs for: security vulnerabilities, bugs, performance issues, code style, and potential improvements.
+Be concise, actionable, and constructive. Focus on real issues, not nitpicks.
+
+Always respond with valid JSON in this exact format:
+{
+  "issues": [
+    {
+      "line_number": 42,
+      "severity": "high",
+      "category": "security",
+      "message": "SQL query is vulnerable to injection",
+      "suggestion": "Use parameterized queries: cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))"
+    }
+  ],
+  "summary": "Brief overall assessment of the code quality and key changes.",
+  "score": 7
+}
+
+Severity levels: "low", "medium", "high", "critical"
+Categories: "security", "bug", "performance", "style", "improvement", "documentation"
+Score: 0-10 (10 = perfect code, 0 = severe issues)
+line_number is optional — omit if the issue applies to the whole file."""
+
+
+def review_file(filename: str, diff: str) -> dict:
+    """
+    Review a single file's diff using GPT-4o.
+
+    Args:
+        filename: Path to the file being reviewed
+        diff: The unified diff patch string
+
+    Returns:
+        Review dict: {issues, summary, score}
+    """
+    # Truncate very large diffs
+    if len(diff.splitlines()) > config.MAX_LINES_PER_FILE:
+        lines = diff.splitlines()[:config.MAX_LINES_PER_FILE]
+        diff = "\n".join(lines) + f"\n\n[... truncated at {config.MAX_LINES_PER_FILE} lines ...]"
+
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4o",
+            messages=[
+                {"role": "system", "content": REVIEW_SYSTEM_PROMPT},
+                {
+                    "role": "user",
+                    "content": f"Review this code diff for `{filename}`:\n\n```diff\n{diff}\n```",
+                },
+            ],
+            max_tokens=1500,
+            temperature=0.1,
+            response_format={"type": "json_object"},
+        )
+
+        raw = response.choices[0].message.content
+        result = json.loads(raw)
+
+        # Normalize and validate
+        return {
+            "issues": result.get("issues", []),
+            "summary": result.get("summary", "No summary provided."),
+            "score": max(0, min(10, int(result.get("score", 5)))),
+        }
+
+    except json.JSONDecodeError as e:
+        print(f"Warning: Could not parse AI response for {filename}: {e}")
+        return {
+            "issues": [],
+            "summary": "Could not parse AI review response.",
+            "score": 5,
+        }
+    except Exception as e:
+        print(f"Error reviewing {filename}: {e}")
+        return {
+            "issues": [],
+            "summary": f"Review failed: {str(e)}",
+            "score": 5,
+        }
+
+
+def filter_issues_by_threshold(issues: list[dict]) -> list[dict]:
+    """Filter issues to only those meeting the severity threshold."""
+    return [
+        issue for issue in issues
+        if config.is_above_threshold(issue.get("severity", "low"))
+    ]
+
+
+def format_review_comment(filename: str, review_result: dict) -> str:
+    """
+    Format a review result as a markdown comment for GitHub.
+
+    Args:
+        filename: File path
+        review_result: Dict from review_file()
+
+    Returns:
+        Markdown-formatted review comment.
+    """
+    score = review_result["score"]
+    summary = review_result["summary"]
+    issues = filter_issues_by_threshold(review_result.get("issues", []))
+
+    score_bar = _score_bar(score)
+    score_label = config.score_label(score)
+
+    lines = [
+        f"## 🤖 AI Review: `{filename}`",
+        "",
+        f"**Score:** {score}/10 {score_bar} — {score_label}",
+        "",
+        f"**Summary:** {summary}",
+        "",
+    ]
+
+    if not issues:
+        lines.append("✅ No issues found above the severity threshold.")
+    else:
+        lines.append(f"### Issues Found ({len(issues)})")
+        lines.append("")
+
+        for issue in issues:
+            severity = issue.get("severity", "medium")
+            emoji = config.SEVERITY_EMOJI.get(severity, "⚠️")
+            category = issue.get("category", "general").capitalize()
+            message = issue.get("message", "")
+            suggestion = issue.get("suggestion", "")
+            line_num = issue.get("line_number")
+
+            line_ref = f" (line {line_num})" if line_num else ""
+            lines.append(f"#### {emoji} {category}{line_ref}")
+            lines.append(f"> {message}")
+            if suggestion:
+                lines.append(f"\n**Suggestion:** {suggestion}")
+            lines.append("")
+
+    lines.append("---")
+    lines.append("*Generated by [AI Code Reviewer](https://github.com/marketplace/actions)*")
+
+    return "\n".join(lines)
+
+
+def _score_bar(score: int) -> str:
+    """Generate a visual score bar using emoji."""
+    filled = round(score / 2)  # 0-5 blocks
+    empty = 5 - filled
+    return "🟩" * filled + "⬜" * empty

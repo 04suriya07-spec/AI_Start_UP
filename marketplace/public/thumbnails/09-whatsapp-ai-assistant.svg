@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#021208"/>
+      <stop offset="50%" style="stop-color:#052e1c"/>
+      <stop offset="100%" style="stop-color:#021208"/>
+    </linearGradient>
+    <linearGradient id="waGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1f0d"/>
+      <stop offset="100%" style="stop-color:#0d2b10"/>
+    </linearGradient>
+    <linearGradient id="waHeader" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#075e54"/>
+      <stop offset="100%" style="stop-color:#128c7e"/>
+    </linearGradient>
+    <linearGradient id="sentMsg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#005c4b"/>
+      <stop offset="100%" style="stop-color:#025c4b"/>
+    </linearGradient>
+    <linearGradient id="recvMsg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1f2c34"/>
+      <stop offset="100%" style="stop-color:#202c33"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="greenGlow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Background pattern -->
+  <pattern id="circles" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+    <circle cx="30" cy="30" r="20" fill="none" stroke="#25d366" stroke-width="0.3" opacity="0.07"/>
+    <circle cx="30" cy="30" r="10" fill="none" stroke="#25d366" stroke-width="0.3" opacity="0.05"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#circles)"/>
+
+  <!-- WhatsApp logo large background -->
+  <circle cx="680" cy="200" r="80" fill="#25d366" opacity="0.05"/>
+  <text x="680" y="220" font-family="system-ui,sans-serif" font-size="80" fill="#25d366" text-anchor="middle" opacity="0.07">✆</text>
+
+  <!-- WhatsApp Chat Window -->
+  <rect x="80" y="38" width="300" height="366" rx="20" fill="url(#waGrad)" filter="url(#shadow)"/>
+  <rect x="80" y="38" width="300" height="366" rx="20" fill="none" stroke="#25d366" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- WA Header -->
+  <rect x="80" y="38" width="300" height="60" rx="20" fill="url(#waHeader)"/>
+  <rect x="80" y="78" width="300" height="20" fill="url(#waHeader)"/>
+
+  <!-- Back arrow and avatar -->
+  <text x="96" y="64" font-family="system-ui,sans-serif" font-size="14" fill="white">←</text>
+  <circle cx="126" cy="64" r="16" fill="#128c7e"/>
+  <text x="126" y="69" font-family="system-ui,sans-serif" font-size="14" fill="white" text-anchor="middle">🤖</text>
+  <text x="150" y="60" font-family="system-ui,sans-serif" font-size="12" fill="white" font-weight="700">AI Assistant</text>
+  <text x="150" y="75" font-family="system-ui,sans-serif" font-size="9" fill="#b2dfdb">online</text>
+  <text x="356" y="64" font-family="system-ui,sans-serif" font-size="12" fill="white" text-anchor="end">⋮</text>
+
+  <!-- Chat wallpaper hint -->
+  <rect x="80" y="98" width="300" height="268" fill="#0b141a" opacity="0.5"/>
+
+  <!-- User message 1 (command) -->
+  <rect x="210" y="108" width="148" height="32" rx="12" rx="12" fill="url(#sentMsg)"/>
+  <path d="M 358 128 L 366 132 L 358 136 Z" fill="#005c4b"/>
+  <text x="224" y="126" font-family="monospace,sans-serif" font-size="12" fill="#e9edef" font-weight="700">!price</text>
+  <text x="344" y="134" font-family="system-ui,sans-serif" font-size="8" fill="#8696a0" text-anchor="end">10:23 ✓✓</text>
+
+  <!-- Bot response 1 -->
+  <rect x="92" y="150" width="230" height="72" rx="12" fill="url(#recvMsg)"/>
+  <path d="M 92 166 L 84 170 L 92 174 Z" fill="#202c33"/>
+  <text x="108" y="168" font-family="system-ui,sans-serif" font-size="10" fill="#25d366" font-weight="700">📈 Live Prices</text>
+  <text x="108" y="184" font-family="monospace,sans-serif" font-size="9" fill="#e9edef">BTC: $67,842  +2.4%</text>
+  <text x="108" y="198" font-family="monospace,sans-serif" font-size="9" fill="#e9edef">ETH: $3,481   -0.8%</text>
+  <text x="108" y="212" font-family="monospace,sans-serif" font-size="9" fill="#e9edef">SOL: $178.50  +5.2%</text>
+  <text x="312" y="216" font-family="system-ui,sans-serif" font-size="8" fill="#8696a0" text-anchor="end">10:23</text>
+
+  <!-- User message 2 -->
+  <rect x="194" y="234" width="164" height="32" rx="12" fill="url(#sentMsg)"/>
+  <path d="M 358 250 L 366 254 L 358 258 Z" fill="#005c4b"/>
+  <text x="208" y="252" font-family="monospace,sans-serif" font-size="12" fill="#e9edef" font-weight="700">!image sunset</text>
+  <text x="344" y="260" font-family="system-ui,sans-serif" font-size="8" fill="#8696a0" text-anchor="end">10:25 ✓✓</text>
+
+  <!-- Bot response image -->
+  <rect x="92" y="276" width="200" height="70" rx="12" fill="#1a2f1a"/>
+  <path d="M 92 292 L 84 296 L 92 300 Z" fill="#1a2f1a"/>
+  <rect x="96" y="280" width="192" height="62" rx="10" fill="#0d1f0d"/>
+  <!-- Fake image placeholder -->
+  <rect x="98" y="282" width="188" height="56" rx="8" fill="#1a3a1a"/>
+  <text x="192" y="316" font-family="system-ui,sans-serif" font-size="20" text-anchor="middle">🌅</text>
+  <text x="295" y="342" font-family="system-ui,sans-serif" font-size="8" fill="#8696a0" text-anchor="end">10:25</text>
+
+  <!-- User message 3 -->
+  <rect x="190" y="356" width="168" height="32" rx="12" fill="url(#sentMsg)"/>
+  <path d="M 358 372 L 366 376 L 358 380 Z" fill="#005c4b"/>
+  <text x="204" y="374" font-family="monospace,sans-serif" font-size="12" fill="#e9edef" font-weight="700">!summarize [url]</text>
+  <text x="344" y="382" font-family="system-ui,sans-serif" font-size="8" fill="#8696a0" text-anchor="end">10:27</text>
+
+  <!-- Typing indicator -->
+  <rect x="92" y="394" width="70" height="30" rx="15" fill="url(#recvMsg)"/>
+  <circle cx="110" cy="409" r="4" fill="#8696a0" opacity="0.6"/>
+  <circle cx="125" cy="409" r="4" fill="#8696a0" opacity="0.8"/>
+  <circle cx="140" cy="409" r="4" fill="#8696a0" opacity="0.6"/>
+
+  <!-- Commands panel (right) -->
+  <rect x="412" y="38" width="346" height="166" rx="14" fill="#0a1f0d" opacity="0.95" filter="url(#shadow)"/>
+  <rect x="412" y="38" width="346" height="166" rx="14" fill="none" stroke="#25d366" stroke-width="1.5" opacity="0.5"/>
+
+  <text x="585" y="62" font-family="system-ui,sans-serif" font-size="12" fill="#25d366" text-anchor="middle" font-weight="700">Available Commands</text>
+  <line x1="428" y1="70" x2="742" y2="70" stroke="#25d366" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Command list -->
+  <text x="428" y="88" font-family="monospace,sans-serif" font-size="10" fill="#a7f3d0">!price</text>
+  <text x="490" y="88" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Live crypto/stock prices</text>
+
+  <text x="428" y="106" font-family="monospace,sans-serif" font-size="10" fill="#a7f3d0">!image [prompt]</text>
+  <text x="530" y="106" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Generate AI image</text>
+
+  <text x="428" y="124" font-family="monospace,sans-serif" font-size="10" fill="#a7f3d0">!summarize [url]</text>
+  <text x="534" y="124" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Summarize webpage</text>
+
+  <text x="428" y="142" font-family="monospace,sans-serif" font-size="10" fill="#a7f3d0">!translate [text]</text>
+  <text x="530" y="142" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Translate any language</text>
+
+  <text x="428" y="160" font-family="monospace,sans-serif" font-size="10" fill="#a7f3d0">!remind [time] [msg]</text>
+  <text x="546" y="160" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Set reminders</text>
+  <text x="428" y="174" font-family="monospace,sans-serif" font-size="10" fill="#a7f3d0">!ask [question]</text>
+  <text x="510" y="174" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Ask anything to AI</text>
+  <text x="428" y="192" font-family="monospace,sans-serif" font-size="10" fill="#a7f3d0">!weather [city]</text>
+  <text x="510" y="192" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Current weather data</text>
+
+  <!-- Stats panel -->
+  <rect x="412" y="220" width="346" height="100" rx="14" fill="#0a1f0d" opacity="0.95" filter="url(#shadow)"/>
+  <rect x="412" y="220" width="346" height="100" rx="14" fill="none" stroke="#25d366" stroke-width="1.5" opacity="0.5"/>
+
+  <text x="585" y="244" font-family="system-ui,sans-serif" font-size="11" fill="#25d366" text-anchor="middle" font-weight="700">Bot Statistics</text>
+  <line x1="428" y1="252" x2="742" y2="252" stroke="#25d366" stroke-width="0.5" opacity="0.3"/>
+
+  <text x="444" y="274" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">Users</text>
+  <text x="444" y="290" font-family="system-ui,sans-serif" font-size="18" fill="#25d366" font-weight="900">4.2k</text>
+
+  <text x="524" y="274" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">Messages/day</text>
+  <text x="524" y="290" font-family="system-ui,sans-serif" font-size="18" fill="#4ade80" font-weight="900">18k</text>
+
+  <text x="616" y="274" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">Uptime</text>
+  <text x="616" y="290" font-family="system-ui,sans-serif" font-size="18" fill="#6ee7b7" font-weight="900">99.9%</text>
+
+  <text x="700" y="274" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">Response</text>
+  <text x="700" y="290" font-family="system-ui,sans-serif" font-size="18" fill="#a7f3d0" font-weight="900">&lt;1s</text>
+
+  <!-- Architecture panel -->
+  <rect x="412" y="336" width="346" height="68" rx="14" fill="#0a1f0d" opacity="0.95" filter="url(#shadow)"/>
+  <rect x="412" y="336" width="346" height="68" rx="14" fill="none" stroke="#25d366" stroke-width="1.5" opacity="0.5"/>
+
+  <text x="428" y="356" font-family="system-ui,sans-serif" font-size="9" fill="#25d366" font-weight="700">Tech Stack</text>
+
+  <!-- Stack flow -->
+  <rect x="428" y="362" width="54" height="20" rx="6" fill="#075e54" opacity="0.8"/>
+  <text x="455" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#a7f3d0" text-anchor="middle">Twilio</text>
+  <text x="490" y="375" font-family="sans-serif" fill="#25d366" font-size="10">→</text>
+  <rect x="498" y="362" width="58" height="20" rx="6" fill="#0a3d2b" opacity="0.8"/>
+  <text x="527" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#a7f3d0" text-anchor="middle">Node.js</text>
+  <text x="564" y="375" font-family="sans-serif" fill="#25d366" font-size="10">→</text>
+  <rect x="572" y="362" width="58" height="20" rx="6" fill="#1a3d10" opacity="0.8"/>
+  <text x="601" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#a7f3d0" text-anchor="middle">OpenAI</text>
+  <text x="638" y="375" font-family="sans-serif" fill="#25d366" font-size="10">→</text>
+  <rect x="646" y="362" width="62" height="20" rx="6" fill="#075e54" opacity="0.8"/>
+  <text x="677" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#a7f3d0" text-anchor="middle">Redis</text>
+
+  <text x="428" y="396" font-family="system-ui,sans-serif" font-size="8" fill="#64748b">Webhook integration · Group chat support · Multi-language</text>
+
+  <!-- Title -->
+  <text x="400" y="424" font-family="system-ui,sans-serif" font-size="24" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">WhatsApp AI Assistant</text>
+
+  <!-- Badges -->
+  <rect x="216" y="432" width="72" height="18" rx="9" fill="#25d366" opacity="0.2"/>
+  <rect x="216" y="432" width="72" height="18" rx="9" fill="none" stroke="#25d366" stroke-width="1" opacity="0.6"/>
+  <text x="252" y="445" font-family="system-ui,sans-serif" font-size="8" fill="#a7f3d0" text-anchor="middle">Node.js</text>
+
+  <rect x="296" y="432" width="64" height="18" rx="9" fill="#3b82f6" opacity="0.2"/>
+  <rect x="296" y="432" width="64" height="18" rx="9" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.5"/>
+  <text x="328" y="445" font-family="system-ui,sans-serif" font-size="8" fill="#93c5fd" text-anchor="middle">Twilio</text>
+
+  <rect x="368" y="432" width="70" height="18" rx="9" fill="#10b981" opacity="0.2"/>
+  <rect x="368" y="432" width="70" height="18" rx="9" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="403" y="445" font-family="system-ui,sans-serif" font-size="8" fill="#6ee7b7" text-anchor="middle">OpenAI</text>
+
+  <rect x="446" y="432" width="90" height="18" rx="9" fill="#f59e0b" opacity="0.2"/>
+  <rect x="446" y="432" width="90" height="18" rx="9" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+  <text x="491" y="445" font-family="system-ui,sans-serif" font-size="8" fill="#fcd34d" text-anchor="middle">10+ Commands</text>
+</svg>

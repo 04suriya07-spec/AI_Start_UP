@@ -1,0 +1,284 @@
+{
+  "name": "Lead Nurturing Sequence",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook - New Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "lead-webhook-001"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.body.name }}",
+            "Email": "={{ $json.body.email }}",
+            "Company": "={{ $json.body.company }}",
+            "Source": "={{ $json.body.source }}",
+            "Date": "={{ $now.toISO() }}",
+            "Status": "New"
+          }
+        },
+        "options": {}
+      },
+      "id": "node-sheets",
+      "name": "Google Sheets - Log Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-not-gmail",
+              "leftValue": "={{ $('Webhook - New Lead').item.json.body.email }}",
+              "rightValue": "@gmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "cond-not-yahoo",
+              "leftValue": "={{ $('Webhook - New Lead').item.json.body.email }}",
+              "rightValue": "@yahoo.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "cond-not-hotmail",
+              "leftValue": "={{ $('Webhook - New Lead').item.json.body.email }}",
+              "rightValue": "@hotmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if",
+      "name": "IF - Business Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.7
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are a professional sales development representative. Write a warm, personalized welcome email (no subject line, just the body) for a new business lead. Keep it under 150 words, conversational, and end with a soft CTA to schedule a 15-minute call. Do not use placeholders — write the full email.\n\nLead details:\n- Name: {{ $('Webhook - New Lead').item.json.body.name }}\n- Company: {{ $('Webhook - New Lead').item.json.body.company }}\n- Source: {{ $('Webhook - New Lead').item.json.body.source }}"
+            }
+          ]
+        }
+      },
+      "id": "node-openai-welcome",
+      "name": "OpenAI - Generate Welcome Email",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-cred",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook - New Lead').item.json.body.email }}",
+        "subject": "Quick hello from us, {{ $('Webhook - New Lead').item.json.body.name.split(' ')[0] }}",
+        "emailType": "html",
+        "message": "={{ $json.message.content }}",
+        "options": {
+          "senderName": "Your Company"
+        }
+      },
+      "id": "node-gmail-welcome",
+      "name": "Gmail - Send Welcome Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1120, 200],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-cred",
+          "name": "Gmail Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "unit": "days",
+        "amount": 3
+      },
+      "id": "node-wait",
+      "name": "Wait - 3 Days",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1340, 200]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.7
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are a professional sales development representative writing a follow-up email to a business lead who received a welcome email 3 days ago but hasn't responded. Write only the email body (no subject line), keep it under 120 words, reference your previous email naturally, add brief social proof (mention helping similar companies), and include a clear CTA.\n\nLead details:\n- Name: {{ $('Webhook - New Lead').item.json.body.name }}\n- Company: {{ $('Webhook - New Lead').item.json.body.company }}"
+            }
+          ]
+        }
+      },
+      "id": "node-openai-followup",
+      "name": "OpenAI - Generate Follow-up Email",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [1560, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-cred",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook - New Lead').item.json.body.email }}",
+        "subject": "Still thinking it over, {{ $('Webhook - New Lead').item.json.body.name.split(' ')[0] }}?",
+        "emailType": "html",
+        "message": "={{ $json.message.content }}",
+        "options": {
+          "senderName": "Your Company"
+        }
+      },
+      "id": "node-gmail-followup",
+      "name": "Gmail - Send Follow-up Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1780, 200],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-cred",
+          "name": "Gmail Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"status\": \"ok\", \"message\": \"Lead received\" }"
+      },
+      "id": "node-response",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [900, 440]
+    }
+  ],
+  "connections": {
+    "Webhook - New Lead": {
+      "main": [
+        [
+          { "node": "Google Sheets - Log Lead", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Google Sheets - Log Lead": {
+      "main": [
+        [
+          { "node": "IF - Business Email?", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "IF - Business Email?": {
+      "main": [
+        [
+          { "node": "OpenAI - Generate Welcome Email", "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Respond to Webhook", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "OpenAI - Generate Welcome Email": {
+      "main": [
+        [
+          { "node": "Gmail - Send Welcome Email", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Gmail - Send Welcome Email": {
+      "main": [
+        [
+          { "node": "Wait - 3 Days", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Wait - 3 Days": {
+      "main": [
+        [
+          { "node": "OpenAI - Generate Follow-up Email", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "OpenAI - Generate Follow-up Email": {
+      "main": [
+        [
+          { "node": "Gmail - Send Follow-up Email", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "id": "lead-nurturing-v1",
+  "meta": {
+    "instanceId": "local"
+  }
+}

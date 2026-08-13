@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1000"/>
+      <stop offset="50%" style="stop-color:#2d1e00"/>
+      <stop offset="100%" style="stop-color:#1a1200"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#292000"/>
+      <stop offset="100%" style="stop-color:#1f1800"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#221c00"/>
+      <stop offset="100%" style="stop-color:#1a1500"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1800"/>
+      <stop offset="100%" style="stop-color:#161200"/>
+    </linearGradient>
+    <linearGradient id="topCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d2200"/>
+      <stop offset="100%" style="stop-color:#1f1800"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="50%" style="stop-color:#fbbf24"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="3" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <filter id="goldGlow">
+      <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="cardShadow">
+      <feDropShadow dx="2" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Background pattern -->
+  <pattern id="diamonds" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 20 0 L 40 20 L 20 40 L 0 20 Z" fill="none" stroke="#f59e0b" stroke-width="0.3" opacity="0.08"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#diamonds)"/>
+
+  <!-- Gold glow in center -->
+  <circle cx="400" cy="220" r="250" fill="#f59e0b" opacity="0.04" filter="url(#goldGlow)"/>
+
+  <!-- Sparkle decorations -->
+  <text x="42" y="70" font-size="24" font-family="sans-serif" fill="#f59e0b" opacity="0.6">✦</text>
+  <text x="750" y="80" font-size="18" font-family="sans-serif" fill="#fbbf24" opacity="0.5">✦</text>
+  <text x="60" y="400" font-size="14" font-family="sans-serif" fill="#d97706" opacity="0.5">✦</text>
+  <text x="740" y="390" font-size="20" font-family="sans-serif" fill="#f59e0b" opacity="0.5">✦</text>
+  <text x="380" y="36" font-size="12" font-family="sans-serif" fill="#fbbf24" opacity="0.4">✦</text>
+  <text x="420" y="36" font-size="10" font-family="sans-serif" fill="#fbbf24" opacity="0.4">✦</text>
+
+  <!-- Stacked card stack (back) -->
+  <!-- Card 5 (bottom) -->
+  <rect x="155" y="190" width="490" height="200" rx="16" fill="url(#card3)" transform="rotate(6 400 290)" filter="url(#cardShadow)"/>
+  <rect x="155" y="190" width="490" height="200" rx="16" fill="none" stroke="#f59e0b" stroke-width="0.5" opacity="0.2" transform="rotate(6 400 290)"/>
+
+  <!-- Card 4 -->
+  <rect x="155" y="190" width="490" height="200" rx="16" fill="url(#card2)" transform="rotate(3 400 290)" filter="url(#cardShadow)"/>
+  <rect x="155" y="190" width="490" height="200" rx="16" fill="none" stroke="#f59e0b" stroke-width="0.7" opacity="0.3" transform="rotate(3 400 290)"/>
+
+  <!-- Card 3 -->
+  <rect x="155" y="190" width="490" height="200" rx="16" fill="url(#card1)" transform="rotate(1 400 290)" filter="url(#cardShadow)"/>
+  <rect x="155" y="190" width="490" height="200" rx="16" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.4" transform="rotate(1 400 290)"/>
+
+  <!-- Top card (front) -->
+  <rect x="148" y="178" width="504" height="220" rx="16" fill="url(#topCard)" filter="url(#shadow)"/>
+  <rect x="148" y="178" width="504" height="220" rx="16" fill="none" stroke="url(#goldAccent)" stroke-width="2" opacity="0.8"/>
+
+  <!-- Gold accent top bar on card -->
+  <rect x="148" y="178" width="504" height="6" rx="16" fill="url(#goldAccent)" opacity="0.8"/>
+
+  <!-- Card number badge -->
+  <rect x="174" y="196" width="70" height="28" rx="14" fill="#f59e0b" opacity="0.15"/>
+  <rect x="174" y="196" width="70" height="28" rx="14" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.7"/>
+  <text x="209" y="214" font-family="system-ui,sans-serif" font-size="11" fill="#fcd34d" text-anchor="middle" font-weight="700">PROMPT #47</text>
+
+  <!-- Category badge -->
+  <rect x="253" y="196" width="90" height="28" rx="14" fill="#10b981" opacity="0.15"/>
+  <rect x="253" y="196" width="90" height="28" rx="14" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="298" y="214" font-family="system-ui,sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle" font-weight="600">MARKETING</text>
+
+  <!-- Prompt text on card -->
+  <text x="174" y="250" font-family="Georgia,serif" font-size="14" fill="#fbbf24" font-weight="700">"Write a high-converting email subject</text>
+  <text x="174" y="270" font-family="Georgia,serif" font-size="14" fill="#fbbf24" font-weight="700">line for a SaaS product targeting</text>
+  <text x="174" y="290" font-family="Georgia,serif" font-size="14" fill="#fbbf24" font-weight="700">startup founders. Include a number,</text>
+  <text x="174" y="310" font-family="Georgia,serif" font-size="14" fill="#fbbf24" font-weight="700">urgency trigger, and curiosity gap."</text>
+
+  <!-- Usage tip -->
+  <text x="174" y="340" font-family="system-ui,sans-serif" font-size="10" fill="#92400e">Works with: ChatGPT-4, Claude 3.5, Gemini Pro</text>
+  <text x="174" y="355" font-family="system-ui,sans-serif" font-size="10" fill="#78350f">Variables: [product], [audience], [goal]</text>
+
+  <!-- Right side: "100" large number -->
+  <text x="700" y="220" font-family="system-ui,sans-serif" font-size="72" fill="#f59e0b" text-anchor="middle" font-weight="900" opacity="0.15" filter="url(#goldGlow)">100</text>
+  <text x="700" y="260" font-family="system-ui,sans-serif" font-size="14" fill="#fbbf24" text-anchor="middle" opacity="0.4" font-weight="700">PROMPTS</text>
+
+  <!-- Category pills section -->
+  <rect x="148" y="408" width="504" height="14" rx="0" fill="#1a1200" opacity="0.5"/>
+
+  <!-- Big number display top right area -->
+  <rect x="590" y="56" width="168" height="108" rx="14" fill="#1f1800" opacity="0.9" filter="url(#shadow)"/>
+  <rect x="590" y="56" width="168" height="108" rx="14" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.5"/>
+  <text x="674" y="112" font-family="system-ui,sans-serif" font-size="60" fill="url(#goldText)" text-anchor="middle" font-weight="900" filter="url(#goldGlow)">100</text>
+  <text x="674" y="138" font-family="system-ui,sans-serif" font-size="12" fill="#d97706" text-anchor="middle" font-weight="600">BUSINESS PROMPTS</text>
+
+  <!-- Category section top left -->
+  <rect x="42" y="56" width="200" height="108" rx="14" fill="#1f1800" opacity="0.9" filter="url(#shadow)"/>
+  <rect x="42" y="56" width="200" height="108" rx="14" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.5"/>
+  <text x="142" y="80" font-family="system-ui,sans-serif" font-size="10" fill="#fbbf24" text-anchor="middle" font-weight="700">CATEGORIES</text>
+  <line x1="58" y1="87" x2="226" y2="87" stroke="#f59e0b" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Category list -->
+  <text x="62" y="104" font-family="system-ui,sans-serif" font-size="12">📢</text>
+  <text x="82" y="104" font-family="system-ui,sans-serif" font-size="10" fill="#e2e8f0">Marketing</text>
+  <text x="212" y="104" font-family="system-ui,sans-serif" font-size="10" fill="#f59e0b" text-anchor="end" font-weight="700">22 prompts</text>
+
+  <text x="62" y="121" font-family="system-ui,sans-serif" font-size="12">💼</text>
+  <text x="82" y="121" font-family="system-ui,sans-serif" font-size="10" fill="#e2e8f0">Sales</text>
+  <text x="212" y="121" font-family="system-ui,sans-serif" font-size="10" fill="#f59e0b" text-anchor="end" font-weight="700">18 prompts</text>
+
+  <text x="62" y="138" font-family="system-ui,sans-serif" font-size="12">✍️</text>
+  <text x="82" y="138" font-family="system-ui,sans-serif" font-size="10" fill="#e2e8f0">Content</text>
+  <text x="212" y="138" font-family="system-ui,sans-serif" font-size="10" fill="#f59e0b" text-anchor="end" font-weight="700">24 prompts</text>
+
+  <text x="62" y="155" font-family="system-ui,sans-serif" font-size="12">💻</text>
+  <text x="82" y="155" font-family="system-ui,sans-serif" font-size="10" fill="#e2e8f0">Coding</text>
+  <text x="212" y="155" font-family="system-ui,sans-serif" font-size="10" fill="#f59e0b" text-anchor="end" font-weight="700">20 prompts</text>
+
+  <!-- Format: category pills underneath card stack -->
+  <rect x="148" y="406" width="66" height="18" rx="9" fill="#10b981" opacity="0.2"/>
+  <rect x="148" y="406" width="66" height="18" rx="9" fill="none" stroke="#10b981" stroke-width="1" opacity="0.4"/>
+  <text x="181" y="419" font-family="system-ui,sans-serif" font-size="8" fill="#6ee7b7" text-anchor="middle">Marketing</text>
+
+  <rect x="222" y="406" width="48" height="18" rx="9" fill="#3b82f6" opacity="0.2"/>
+  <rect x="222" y="406" width="48" height="18" rx="9" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.4"/>
+  <text x="246" y="419" font-family="system-ui,sans-serif" font-size="8" fill="#93c5fd" text-anchor="middle">Sales</text>
+
+  <rect x="278" y="406" width="58" height="18" rx="9" fill="#ec4899" opacity="0.2"/>
+  <rect x="278" y="406" width="58" height="18" rx="9" fill="none" stroke="#ec4899" stroke-width="1" opacity="0.4"/>
+  <text x="307" y="419" font-family="system-ui,sans-serif" font-size="8" fill="#f9a8d4" text-anchor="middle">Content</text>
+
+  <rect x="344" y="406" width="54" height="18" rx="9" fill="#6366f1" opacity="0.2"/>
+  <rect x="344" y="406" width="54" height="18" rx="9" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.4"/>
+  <text x="371" y="419" font-family="system-ui,sans-serif" font-size="8" fill="#a5b4fc" text-anchor="middle">Coding</text>
+
+  <rect x="406" y="406" width="68" height="18" rx="9" fill="#f59e0b" opacity="0.2"/>
+  <rect x="406" y="406" width="68" height="18" rx="9" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.4"/>
+  <text x="440" y="419" font-family="system-ui,sans-serif" font-size="8" fill="#fcd34d" text-anchor="middle">Business</text>
+
+  <rect x="482" y="406" width="72" height="18" rx="9" fill="#ef4444" opacity="0.2"/>
+  <rect x="482" y="406" width="72" height="18" rx="9" fill="none" stroke="#ef4444" stroke-width="1" opacity="0.4"/>
+  <text x="518" y="419" font-family="system-ui,sans-serif" font-size="8" fill="#fca5a5" text-anchor="middle">Strategy</text>
+
+  <rect x="562" y="406" width="90" height="18" rx="9" fill="#8b5cf6" opacity="0.2"/>
+  <rect x="562" y="406" width="90" height="18" rx="9" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.4"/>
+  <text x="607" y="419" font-family="system-ui,sans-serif" font-size="8" fill="#c4b5fd" text-anchor="middle">Productivity</text>
+
+  <!-- Title -->
+  <text x="400" y="447" font-family="system-ui,sans-serif" font-size="24" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">100 Business Prompt Pack</text>
+
+  <!-- ChatGPT and Claude badges -->
+  <rect x="278" y="427" width="78" height="16" rx="8" fill="#10a37f" opacity="0.2"/>
+  <rect x="278" y="427" width="78" height="16" rx="8" fill="none" stroke="#10a37f" stroke-width="1" opacity="0.5"/>
+  <text x="317" y="439" font-family="system-ui,sans-serif" font-size="8" fill="#6ee7b7" text-anchor="middle">ChatGPT</text>
+
+  <rect x="364" y="427" width="68" height="16" rx="8" fill="#d97706" opacity="0.2"/>
+  <rect x="364" y="427" width="68" height="16" rx="8" fill="none" stroke="#d97706" stroke-width="1" opacity="0.5"/>
+  <text x="398" y="439" font-family="system-ui,sans-serif" font-size="8" fill="#fcd34d" text-anchor="middle">Claude</text>
+
+  <rect x="440" y="427" width="64" height="16" rx="8" fill="#4285f4" opacity="0.2"/>
+  <rect x="440" y="427" width="64" height="16" rx="8" fill="none" stroke="#4285f4" stroke-width="1" opacity="0.5"/>
+  <text x="472" y="439" font-family="system-ui,sans-serif" font-size="8" fill="#93c5fd" text-anchor="middle">Gemini</text>
+</svg>

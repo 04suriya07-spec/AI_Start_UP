@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e0533"/>
+      <stop offset="50%" style="stop-color:#2d1b69"/>
+      <stop offset="100%" style="stop-color:#1a0a3d"/>
+    </linearGradient>
+    <linearGradient id="formGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1b4b"/>
+      <stop offset="100%" style="stop-color:#312e81"/>
+    </linearGradient>
+    <linearGradient id="previewGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc"/>
+      <stop offset="100%" style="stop-color:#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7c3aed"/>
+      <stop offset="100%" style="stop-color:#a855f7"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="cardShadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Dot grid -->
+  <pattern id="dots" x="0" y="0" width="25" height="25" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="0.8" fill="#a855f7" opacity="0.12"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#dots)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="100" cy="100" r="80" fill="#7c3aed" opacity="0.06"/>
+  <circle cx="700" cy="350" r="100" fill="#a855f7" opacity="0.05"/>
+
+  <!-- Sparkle decorations -->
+  <g opacity="0.7">
+    <text x="52" y="165" font-size="16" font-family="sans-serif">✦</text>
+    <text x="130" y="85" font-size="12" font-family="sans-serif" fill="#c084fc">✦</text>
+    <text x="720" y="120" font-size="18" font-family="sans-serif" fill="#e879f9">✦</text>
+    <text x="660" y="280" font-size="10" font-family="sans-serif" fill="#c084fc">✦</text>
+    <text x="748" y="340" font-size="14" font-family="sans-serif" fill="#a855f7">✦</text>
+    <text x="38" y="370" font-size="10" font-family="sans-serif" fill="#c084fc">✦</text>
+  </g>
+
+  <!-- Left panel: Form -->
+  <rect x="42" y="72" width="308" height="306" rx="16" fill="url(#formGrad)" opacity="0.95" filter="url(#cardShadow)"/>
+  <rect x="42" y="72" width="308" height="306" rx="16" fill="none" stroke="#7c3aed" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Form header -->
+  <rect x="42" y="72" width="308" height="42" rx="16" fill="#1e1b4b"/>
+  <rect x="42" y="100" width="308" height="14" fill="#1e1b4b"/>
+  <circle cx="62" cy="93" r="6" fill="#ef4444" opacity="0.7"/>
+  <circle cx="80" cy="93" r="6" fill="#f59e0b" opacity="0.7"/>
+  <circle cx="98" cy="93" r="6" fill="#10b981" opacity="0.7"/>
+  <text x="196" y="98" font-family="system-ui,sans-serif" font-size="11" fill="#a5b4fc" text-anchor="middle" font-weight="600">Blog Generator</text>
+
+  <!-- Form fields -->
+  <text x="62" y="134" font-family="system-ui,sans-serif" font-size="10" fill="#a5b4fc" font-weight="600">TOPIC</text>
+  <rect x="62" y="140" width="268" height="28" rx="8" fill="#0f0c29" opacity="0.7"/>
+  <rect x="62" y="140" width="268" height="28" rx="8" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5"/>
+  <text x="75" y="158" font-family="system-ui,sans-serif" font-size="11" fill="#c7d2fe">AI trends in 2025...</text>
+
+  <text x="62" y="185" font-family="system-ui,sans-serif" font-size="10" fill="#a5b4fc" font-weight="600">TONE</text>
+  <rect x="62" y="191" width="268" height="28" rx="8" fill="#0f0c29" opacity="0.7"/>
+  <rect x="62" y="191" width="268" height="28" rx="8" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5"/>
+  <text x="75" y="209" font-family="system-ui,sans-serif" font-size="11" fill="#c7d2fe">Professional ▾</text>
+
+  <text x="62" y="236" font-family="system-ui,sans-serif" font-size="10" fill="#a5b4fc" font-weight="600">LENGTH</text>
+  <rect x="62" y="242" width="268" height="28" rx="8" fill="#0f0c29" opacity="0.7"/>
+  <rect x="62" y="242" width="268" height="28" rx="8" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5"/>
+  <text x="75" y="260" font-family="system-ui,sans-serif" font-size="11" fill="#c7d2fe">1500 words ▾</text>
+
+  <text x="62" y="287" font-family="system-ui,sans-serif" font-size="10" fill="#a5b4fc" font-weight="600">KEYWORDS</text>
+  <rect x="62" y="293" width="268" height="28" rx="8" fill="#0f0c29" opacity="0.7"/>
+  <rect x="62" y="293" width="268" height="28" rx="8" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5"/>
+  <text x="75" y="311" font-family="system-ui,sans-serif" font-size="11" fill="#c7d2fe">machine learning, GPT...</text>
+
+  <!-- Generate button -->
+  <rect x="62" y="336" width="268" height="34" rx="10" fill="url(#btnGrad)" filter="url(#glow)"/>
+  <text x="162" y="352" font-family="system-ui,sans-serif" font-size="11" fill="white" text-anchor="middle">✦ Generate Blog Post</text>
+  <text x="262" y="352" font-family="system-ui,sans-serif" font-size="11" fill="white" text-anchor="middle">→</text>
+
+  <!-- Right panel: Blog preview -->
+  <rect x="370" y="72" width="388" height="306" rx="16" fill="url(#previewGrad)" filter="url(#cardShadow)"/>
+  <rect x="370" y="72" width="388" height="306" rx="16" fill="none" stroke="#c4b5fd" stroke-width="1" opacity="0.4"/>
+
+  <!-- Browser bar -->
+  <rect x="370" y="72" width="388" height="38" rx="16" fill="#e2e8f0"/>
+  <rect x="370" y="96" width="388" height="14" fill="#e2e8f0"/>
+  <circle cx="390" cy="91" r="6" fill="#94a3b8" opacity="0.5"/>
+  <circle cx="407" cy="91" r="6" fill="#94a3b8" opacity="0.5"/>
+  <circle cx="424" cy="91" r="6" fill="#94a3b8" opacity="0.5"/>
+  <rect x="438" y="84" width="220" height="14" rx="7" fill="#cbd5e1"/>
+  <text x="548" y="94" font-family="system-ui,sans-serif" font-size="8" fill="#64748b" text-anchor="middle">yourblog.com/ai-trends-2025</text>
+
+  <!-- Blog content -->
+  <!-- Category tag -->
+  <rect x="388" y="122" width="62" height="18" rx="9" fill="#7c3aed" opacity="0.15"/>
+  <text x="419" y="134" font-family="system-ui,sans-serif" font-size="8" fill="#7c3aed" text-anchor="middle" font-weight="600">TECHNOLOGY</text>
+
+  <!-- H1 title -->
+  <text x="388" y="158" font-family="Georgia,serif" font-size="16" fill="#1e293b" font-weight="700">The Future of AI in 2025:</text>
+  <text x="388" y="177" font-family="Georgia,serif" font-size="16" fill="#1e293b" font-weight="700">What You Need to Know</text>
+
+  <!-- Meta info -->
+  <text x="388" y="195" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">June 2025 · 8 min read · AI &amp; Technology</text>
+
+  <!-- Divider -->
+  <line x1="388" y1="203" x2="740" y2="203" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Paragraph lines -->
+  <rect x="388" y="211" width="332" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="388" y="224" width="316" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="388" y="237" width="322" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="388" y="250" width="290" height="8" rx="4" fill="#e2e8f0"/>
+
+  <!-- H2 -->
+  <rect x="388" y="268" width="200" height="10" rx="5" fill="#cbd5e1"/>
+
+  <!-- More lines -->
+  <rect x="388" y="284" width="328" height="7" rx="3" fill="#e2e8f0" opacity="0.8"/>
+  <rect x="388" y="295" width="308" height="7" rx="3" fill="#e2e8f0" opacity="0.8"/>
+  <rect x="388" y="306" width="318" height="7" rx="3" fill="#e2e8f0" opacity="0.8"/>
+  <rect x="388" y="317" width="270" height="7" rx="3" fill="#e2e8f0" opacity="0.8"/>
+
+  <!-- H2 again -->
+  <rect x="388" y="333" width="180" height="10" rx="5" fill="#cbd5e1"/>
+
+  <!-- More paragraph -->
+  <rect x="388" y="350" width="325" height="7" rx="3" fill="#e2e8f0" opacity="0.6"/>
+  <rect x="388" y="361" width="295" height="7" rx="3" fill="#e2e8f0" opacity="0.6"/>
+
+  <!-- AI sparkle overlay on preview -->
+  <text x="718" y="200" font-size="24" font-family="sans-serif" fill="#7c3aed" opacity="0.5">✦</text>
+
+  <!-- Arrow between panels -->
+  <line x1="355" y1="225" x2="365" y2="225" stroke="#a855f7" stroke-width="2.5" opacity="0.8"/>
+  <polygon points="362,221 370,225 362,229" fill="#a855f7" opacity="0.8"/>
+
+  <!-- Title and badges at bottom -->
+  <text x="400" y="406" font-family="system-ui,sans-serif" font-size="26" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">AI Blog Post Generator</text>
+  <text x="400" y="426" font-family="system-ui,sans-serif" font-size="11" fill="#c4b5fd" text-anchor="middle">SEO-optimized content in seconds with AI</text>
+
+  <rect x="248" y="433" width="80" height="20" rx="10" fill="#7c3aed" opacity="0.3"/>
+  <rect x="248" y="433" width="80" height="20" rx="10" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.6"/>
+  <text x="288" y="447" font-family="system-ui,sans-serif" font-size="9" fill="#c4b5fd" text-anchor="middle">Claude API</text>
+
+  <rect x="336" y="433" width="72" height="20" rx="10" fill="#6366f1" opacity="0.25"/>
+  <rect x="336" y="433" width="72" height="20" rx="10" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5"/>
+  <text x="372" y="447" font-family="system-ui,sans-serif" font-size="9" fill="#a5b4fc" text-anchor="middle">Next.js</text>
+
+  <rect x="416" y="433" width="68" height="20" rx="10" fill="#10b981" opacity="0.2"/>
+  <rect x="416" y="433" width="68" height="20" rx="10" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="450" y="447" font-family="system-ui,sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">SEO Ready</text>
+
+  <rect x="492" y="433" width="68" height="20" rx="10" fill="#f59e0b" opacity="0.2"/>
+  <rect x="492" y="433" width="68" height="20" rx="10" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+  <text x="526" y="447" font-family="system-ui,sans-serif" font-size="9" fill="#fcd34d" text-anchor="middle">Markdown</text>
+</svg>

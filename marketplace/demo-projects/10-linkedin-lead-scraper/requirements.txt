@@ -1,0 +1,6 @@
+playwright==1.47.0
+openai==1.51.0
+pandas==2.2.3
+python-dotenv==1.0.1
+click==8.1.7
+notion-client==2.2.1

@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#001a1a"/>
+      <stop offset="50%" style="stop-color:#002d2d"/>
+      <stop offset="100%" style="stop-color:#001e1e"/>
+    </linearGradient>
+    <linearGradient id="chatWidget" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f2d2d"/>
+      <stop offset="100%" style="stop-color:#0a1f1f"/>
+    </linearGradient>
+    <linearGradient id="widgetHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0891b2"/>
+      <stop offset="100%" style="stop-color:#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="botMsg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#164e63"/>
+      <stop offset="100%" style="stop-color:#155e75"/>
+    </linearGradient>
+    <linearGradient id="userMsg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0e7490"/>
+      <stop offset="100%" style="stop-color:#0891b2"/>
+    </linearGradient>
+    <linearGradient id="ragPipeline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#0891b2"/>
+    </linearGradient>
+    <linearGradient id="docGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8fafc"/>
+      <stop offset="100%" style="stop-color:#e2e8f0"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="cyanGlow">
+      <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#06b6d4" opacity="0.8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Background pattern -->
+  <pattern id="circ" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+    <circle cx="25" cy="25" r="18" fill="none" stroke="#06b6d4" stroke-width="0.3" opacity="0.08"/>
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#0891b2" stroke-width="0.3" opacity="0.06"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#circ)"/>
+
+  <!-- Glow accent -->
+  <circle cx="400" cy="220" r="280" fill="#06b6d4" opacity="0.03" filter="url(#cyanGlow)"/>
+
+  <!-- === LEFT SIDE: Knowledge Base Documents === -->
+  <text x="80" y="48" font-family="system-ui,sans-serif" font-size="12" fill="#67e8f9" font-weight="700">Knowledge Base</text>
+  <text x="80" y="63" font-family="system-ui,sans-serif" font-size="9" fill="#64748b">Embedded into vector store</text>
+
+  <!-- Doc 1 -->
+  <rect x="42" y="74" width="160" height="70" rx="10" fill="#0f2d2d" filter="url(#shadow)"/>
+  <rect x="42" y="74" width="160" height="70" rx="10" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+  <rect x="42" y="74" width="160" height="18" rx="10" fill="#06b6d4" opacity="0.2"/>
+  <rect x="42" y="82" width="160" height="10" fill="#06b6d4" opacity="0.2"/>
+  <text x="54" y="88" font-family="system-ui,sans-serif" font-size="9" fill="#67e8f9" font-weight="600">📄 FAQ_v3.pdf</text>
+  <rect x="54" y="98" width="130" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="108" width="120" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="118" width="108" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="128" width="118" height="6" rx="3" fill="#164e63"/>
+  <text x="200" y="138" font-family="system-ui,sans-serif" font-size="7" fill="#06b6d4" text-anchor="end">✓ indexed</text>
+
+  <!-- Doc 2 -->
+  <rect x="42" y="154" width="160" height="70" rx="10" fill="#0f2d2d" filter="url(#shadow)"/>
+  <rect x="42" y="154" width="160" height="70" rx="10" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+  <rect x="42" y="154" width="160" height="18" rx="10" fill="#0891b2" opacity="0.2"/>
+  <rect x="42" y="162" width="160" height="10" fill="#0891b2" opacity="0.2"/>
+  <text x="54" y="168" font-family="system-ui,sans-serif" font-size="9" fill="#67e8f9" font-weight="600">📋 Support_Guide.docx</text>
+  <rect x="54" y="178" width="130" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="188" width="115" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="198" width="124" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="208" width="110" height="6" rx="3" fill="#164e63"/>
+  <text x="200" y="218" font-family="system-ui,sans-serif" font-size="7" fill="#06b6d4" text-anchor="end">✓ indexed</text>
+
+  <!-- Doc 3 -->
+  <rect x="42" y="234" width="160" height="70" rx="10" fill="#0f2d2d" filter="url(#shadow)"/>
+  <rect x="42" y="234" width="160" height="70" rx="10" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+  <rect x="42" y="234" width="160" height="18" rx="10" fill="#06b6d4" opacity="0.15"/>
+  <rect x="42" y="242" width="160" height="10" fill="#06b6d4" opacity="0.15"/>
+  <text x="54" y="248" font-family="system-ui,sans-serif" font-size="9" fill="#67e8f9" font-weight="600">💻 API_Docs.md</text>
+  <rect x="54" y="258" width="128" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="268" width="116" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="278" width="122" height="6" rx="3" fill="#164e63"/>
+  <rect x="54" y="288" width="104" height="6" rx="3" fill="#164e63"/>
+  <text x="200" y="298" font-family="system-ui,sans-serif" font-size="7" fill="#06b6d4" text-anchor="end">✓ indexed</text>
+
+  <!-- Doc count badge -->
+  <rect x="42" y="316" width="160" height="30" rx="10" fill="#0a1f1f" opacity="0.9"/>
+  <rect x="42" y="316" width="160" height="30" rx="10" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+  <text x="122" y="335" font-family="system-ui,sans-serif" font-size="10" fill="#67e8f9" text-anchor="middle">+47 more documents</text>
+
+  <!-- === MIDDLE: RAG Pipeline Flow === -->
+  <!-- Arrow from docs to RAG -->
+  <line x1="204" y1="215" x2="260" y2="215" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5,3" opacity="0.7" marker-end="url(#arrow)"/>
+
+  <!-- RAG Pipeline Box -->
+  <rect x="264" y="158" width="170" height="130" rx="14" fill="#001e1e" opacity="0.95" filter="url(#shadow)"/>
+  <rect x="264" y="158" width="170" height="130" rx="14" fill="none" stroke="#06b6d4" stroke-width="2" opacity="0.6"/>
+
+  <text x="349" y="180" font-family="system-ui,sans-serif" font-size="11" fill="#67e8f9" text-anchor="middle" font-weight="700">RAG Pipeline</text>
+  <line x1="280" y1="188" x2="418" y2="188" stroke="#06b6d4" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- RAG steps -->
+  <circle cx="289" cy="206" r="8" fill="#06b6d4" opacity="0.3"/>
+  <text x="289" y="210" font-family="system-ui,sans-serif" font-size="8" fill="#67e8f9" text-anchor="middle" font-weight="700">1</text>
+  <text x="304" y="210" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Embed query</text>
+
+  <circle cx="289" cy="226" r="8" fill="#06b6d4" opacity="0.3"/>
+  <text x="289" y="230" font-family="system-ui,sans-serif" font-size="8" fill="#67e8f9" text-anchor="middle" font-weight="700">2</text>
+  <text x="304" y="230" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Vector search</text>
+
+  <circle cx="289" cy="246" r="8" fill="#06b6d4" opacity="0.3"/>
+  <text x="289" y="250" font-family="system-ui,sans-serif" font-size="8" fill="#67e8f9" text-anchor="middle" font-weight="700">3</text>
+  <text x="304" y="250" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">Retrieve top-3</text>
+
+  <circle cx="289" cy="266" r="8" fill="#06b6d4" opacity="0.3"/>
+  <text x="289" y="270" font-family="system-ui,sans-serif" font-size="8" fill="#67e8f9" text-anchor="middle" font-weight="700">4</text>
+  <text x="304" y="270" font-family="system-ui,sans-serif" font-size="9" fill="#94a3b8">GPT-4 answer</text>
+
+  <!-- Confidence score -->
+  <rect x="280" y="280" width="138" height="16" rx="8" fill="#06b6d4" opacity="0.1"/>
+  <text x="349" y="291" font-family="system-ui,sans-serif" font-size="8" fill="#67e8f9" text-anchor="middle">confidence: 94%  ✓</text>
+
+  <!-- Arrow from RAG to Chat -->
+  <line x1="436" y1="223" x2="492" y2="223" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5,3" opacity="0.7" marker-end="url(#arrow)"/>
+  <text x="464" y="214" font-family="system-ui,sans-serif" font-size="8" fill="#67e8f9" text-anchor="middle">AI response</text>
+
+  <!-- === RIGHT SIDE: Chat Widget === -->
+  <rect x="496" y="52" width="266" height="336" rx="18" fill="url(#chatWidget)" filter="url(#shadow)"/>
+  <rect x="496" y="52" width="266" height="336" rx="18" fill="none" stroke="#06b6d4" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Widget header -->
+  <rect x="496" y="52" width="266" height="52" rx="18" fill="url(#widgetHeader)"/>
+  <rect x="496" y="88" width="266" height="16" fill="url(#widgetHeader)"/>
+
+  <circle cx="522" cy="78" r="16" fill="white" opacity="0.2"/>
+  <text x="522" y="83" font-family="system-ui,sans-serif" font-size="14" fill="white" text-anchor="middle">🤖</text>
+  <text x="546" y="74" font-family="system-ui,sans-serif" font-size="12" fill="white" font-weight="700">Support Bot</text>
+  <text x="546" y="88" font-family="system-ui,sans-serif" font-size="9" fill="#a5f3fc">● online · avg reply &lt;2s</text>
+  <text x="752" y="78" font-family="system-ui,sans-serif" font-size="16" fill="white" text-anchor="end">×</text>
+
+  <!-- User message 1 -->
+  <rect x="566" y="116" width="178" height="36" rx="14" fill="url(#userMsg)"/>
+  <path d="M 744 130 L 754 136 L 744 142 Z" fill="#0891b2"/>
+  <text x="578" y="130" font-family="system-ui,sans-serif" font-size="10" fill="white">How do I reset my</text>
+  <text x="578" y="144" font-family="system-ui,sans-serif" font-size="10" fill="white">API key?</text>
+  <text x="736" y="148" font-family="system-ui,sans-serif" font-size="7" fill="#a5f3fc" text-anchor="end">2:41 PM ✓✓</text>
+
+  <!-- Bot response 1 -->
+  <rect x="508" y="164" width="222" height="66" rx="14" fill="url(#botMsg)"/>
+  <path d="M 508 180 L 498 186 L 508 192 Z" fill="#164e63"/>
+  <text x="522" y="180" font-family="system-ui,sans-serif" font-size="9" fill="#a5f3fc" font-weight="600">🤖 Support Bot</text>
+  <text x="520" y="195" font-family="system-ui,sans-serif" font-size="9" fill="#cffafe">To reset your API key: go to</text>
+  <text x="520" y="208" font-family="system-ui,sans-serif" font-size="9" fill="#cffafe">Settings → API → Regenerate.</text>
+  <text x="520" y="221" font-family="system-ui,sans-serif" font-size="9" fill="#a5f3fc">📖 Source: API_Docs.md §3.2</text>
+  <text x="720" y="225" font-family="system-ui,sans-serif" font-size="7" fill="#64748b" text-anchor="end">2:41</text>
+
+  <!-- User message 2 -->
+  <rect x="566" y="242" width="170" height="28" rx="14" fill="url(#userMsg)"/>
+  <path d="M 736 254 L 746 260 L 736 266 Z" fill="#0891b2"/>
+  <text x="578" y="260" font-family="system-ui,sans-serif" font-size="10" fill="white">Can I speak to a human?</text>
+  <text x="730" y="266" font-family="system-ui,sans-serif" font-size="7" fill="#a5f3fc" text-anchor="end">2:42 ✓✓</text>
+
+  <!-- Bot response 2 with handoff -->
+  <rect x="508" y="280" width="222" height="64" rx="14" fill="url(#botMsg)"/>
+  <path d="M 508 296 L 498 302 L 508 308 Z" fill="#164e63"/>
+  <text x="522" y="296" font-family="system-ui,sans-serif" font-size="9" fill="#a5f3fc" font-weight="600">🤖 Support Bot</text>
+  <text x="520" y="310" font-family="system-ui,sans-serif" font-size="9" fill="#cffafe">Of course! Connecting you to</text>
+  <text x="520" y="323" font-family="system-ui,sans-serif" font-size="9" fill="#cffafe">a live agent now...</text>
+
+  <!-- Human handoff badge -->
+  <rect x="508" y="308" width="140" height="20" rx="10" fill="#f59e0b" opacity="0.2"/>
+  <rect x="508" y="308" width="140" height="20" rx="10" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+  <text x="520" y="322" font-family="system-ui,sans-serif" font-size="8" fill="#fcd34d">🔀 Human Handoff</text>
+
+  <!-- Input area -->
+  <rect x="496" y="356" width="266" height="32" rx="0" fill="#0a1f1f" opacity="0.8"/>
+  <rect x="496" y="372" width="266" height="16" rx="8" fill="#0a1f1f" opacity="0.8"/>
+  <rect x="506" y="360" width="210" height="22" rx="11" fill="#164e63"/>
+  <rect x="506" y="360" width="210" height="22" rx="11" fill="none" stroke="#1e4e5e" stroke-width="0.5"/>
+  <text x="516" y="375" font-family="system-ui,sans-serif" font-size="9" fill="#4b6e7a">Type your question...</text>
+  <circle cx="740" cy="371" r="12" fill="#06b6d4" opacity="0.8"/>
+  <text x="740" y="376" font-family="system-ui,sans-serif" font-size="12" fill="white" text-anchor="middle">→</text>
+
+  <!-- Floating widget button bottom right -->
+  <circle cx="752" cy="388" r="14" fill="url(#widgetHeader)" filter="url(#cyanGlow)"/>
+  <text x="752" y="393" font-family="system-ui,sans-serif" font-size="14" fill="white" text-anchor="middle">💬</text>
+
+  <!-- Stats bar -->
+  <rect x="42" y="360" width="440" height="38" rx="12" fill="#001e1e" opacity="0.9" filter="url(#shadow)"/>
+  <rect x="42" y="360" width="440" height="38" rx="12" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.4"/>
+
+  <text x="74" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Resolved</text>
+  <text x="74" y="390" font-family="system-ui,sans-serif" font-size="13" fill="#06b6d4" text-anchor="middle" font-weight="900">94%</text>
+  <line x1="110" y1="367" x2="110" y2="391" stroke="#06b6d4" stroke-width="0.5" opacity="0.3"/>
+  <text x="150" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Avg Response</text>
+  <text x="150" y="390" font-family="system-ui,sans-serif" font-size="13" fill="#06b6d4" text-anchor="middle" font-weight="900">1.8s</text>
+  <line x1="190" y1="367" x2="190" y2="391" stroke="#06b6d4" stroke-width="0.5" opacity="0.3"/>
+  <text x="240" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Tickets/day</text>
+  <text x="240" y="390" font-family="system-ui,sans-serif" font-size="13" fill="#6ee7b7" text-anchor="middle" font-weight="900">1,247</text>
+  <line x1="285" y1="367" x2="285" y2="391" stroke="#06b6d4" stroke-width="0.5" opacity="0.3"/>
+  <text x="340" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Satisfaction</text>
+  <text x="340" y="390" font-family="system-ui,sans-serif" font-size="13" fill="#10b981" text-anchor="middle" font-weight="900">4.8/5</text>
+  <line x1="380" y1="367" x2="380" y2="391" stroke="#06b6d4" stroke-width="0.5" opacity="0.3"/>
+  <text x="430" y="376" font-family="system-ui,sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Escalated</text>
+  <text x="430" y="390" font-family="system-ui,sans-serif" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="900">6%</text>
+
+  <!-- Title -->
+  <text x="400" y="424" font-family="system-ui,sans-serif" font-size="24" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">AI Customer Support Bot</text>
+  <text x="400" y="441" font-family="system-ui,sans-serif" font-size="10" fill="#67e8f9" text-anchor="middle">RAG-powered answers · Human handoff · 94% resolution rate</text>
+
+  <!-- Badges -->
+  <rect x="200" y="432" width="60" height="14" rx="7" fill="#3b82f6" opacity="0.2"/>
+  <rect x="200" y="432" width="60" height="14" rx="7" fill="none" stroke="#3b82f6" stroke-width="1" opacity="0.5"/>
+  <text x="230" y="443" font-family="system-ui,sans-serif" font-size="7" fill="#93c5fd" text-anchor="middle">Python</text>
+
+  <rect x="268" y="432" width="50" height="14" rx="7" fill="#06b6d4" opacity="0.2"/>
+  <rect x="268" y="432" width="50" height="14" rx="7" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+  <text x="293" y="443" font-family="system-ui,sans-serif" font-size="7" fill="#67e8f9" text-anchor="middle">RAG</text>
+
+  <rect x="326" y="432" width="66" height="14" rx="7" fill="#8b5cf6" opacity="0.2"/>
+  <rect x="326" y="432" width="66" height="14" rx="7" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.5"/>
+  <text x="359" y="443" font-family="system-ui,sans-serif" font-size="7" fill="#c4b5fd" text-anchor="middle">FastAPI</text>
+
+  <rect x="400" y="432" width="90" height="14" rx="7" fill="#10b981" opacity="0.2"/>
+  <rect x="400" y="432" width="90" height="14" rx="7" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="445" y="443" font-family="system-ui,sans-serif" font-size="7" fill="#6ee7b7" text-anchor="middle">Human Handoff</text>
+
+  <rect x="498" y="432" width="96" height="14" rx="7" fill="#f59e0b" opacity="0.2"/>
+  <rect x="498" y="432" width="96" height="14" rx="7" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+  <text x="546" y="443" font-family="system-ui,sans-serif" font-size="7" fill="#fcd34d" text-anchor="middle">Pinecone Vector DB</text>
+</svg>

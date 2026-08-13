@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1628"/>
+      <stop offset="50%" style="stop-color:#0d2137"/>
+      <stop offset="100%" style="stop-color:#0a2e1e"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ea5e9"/>
+      <stop offset="100%" style="stop-color:#0284c7"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#059669"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444"/>
+      <stop offset="100%" style="stop-color:#dc2626"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <filter id="nodeShadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+    <filter id="glowBlue">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#10b981" opacity="0.8"/>
+    </marker>
+    <marker id="arrowhead2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#0ea5e9" opacity="0.8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Grid pattern -->
+  <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="0.3" opacity="0.05"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#grid)"/>
+
+  <!-- Flowing background glow -->
+  <ellipse cx="400" cy="220" rx="320" ry="140" fill="#10b981" opacity="0.04"/>
+
+  <!-- Title area -->
+  <text x="400" y="44" font-family="system-ui,sans-serif" font-size="26" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">Lead Nurturing Automation</text>
+  <text x="400" y="65" font-family="system-ui,sans-serif" font-size="12" fill="#6ee7b7" text-anchor="middle">Automated multi-touch email sequence · 7-day drip campaign</text>
+
+  <!-- Workflow nodes - Row 1 top -->
+  <!-- Node 1: Webhook -->
+  <rect x="42" y="110" width="100" height="72" rx="14" fill="url(#nodeGrad1)" filter="url(#nodeShadow)"/>
+  <rect x="42" y="110" width="100" height="72" rx="14" fill="none" stroke="#7dd3fc" stroke-width="1.5" opacity="0.6"/>
+  <!-- Webhook icon: chain links -->
+  <text x="92" y="137" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">🔗</text>
+  <text x="92" y="168" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">Webhook</text>
+  <text x="92" y="180" font-family="system-ui,sans-serif" font-size="8" fill="#bae6fd" text-anchor="middle">Trigger</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="144" y1="146" x2="188" y2="146" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" marker-end="url(#arrowhead2)"/>
+
+  <!-- Node 2: Google Sheets -->
+  <rect x="192" y="110" width="100" height="72" rx="14" fill="url(#nodeGrad2)" filter="url(#nodeShadow)"/>
+  <rect x="192" y="110" width="100" height="72" rx="14" fill="none" stroke="#6ee7b7" stroke-width="1.5" opacity="0.6"/>
+  <text x="242" y="137" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">📊</text>
+  <text x="242" y="168" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">Google Sheets</text>
+  <text x="242" y="180" font-family="system-ui,sans-serif" font-size="8" fill="#a7f3d0" text-anchor="middle">Add Lead</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="294" y1="146" x2="338" y2="146" stroke="#10b981" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" marker-end="url(#arrowhead)"/>
+
+  <!-- Node 3: IF condition -->
+  <rect x="342" y="110" width="100" height="72" rx="14" fill="url(#nodeGrad3)" filter="url(#nodeShadow)"/>
+  <rect x="342" y="110" width="100" height="72" rx="14" fill="none" stroke="#fcd34d" stroke-width="1.5" opacity="0.6"/>
+  <text x="392" y="137" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">⚡</text>
+  <text x="392" y="168" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">IF Condition</text>
+  <text x="392" y="180" font-family="system-ui,sans-serif" font-size="8" fill="#fde68a" text-anchor="middle">Route Logic</text>
+
+  <!-- Arrow 3→4 top path -->
+  <line x1="444" y1="136" x2="488" y2="136" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" marker-end="url(#arrowhead)"/>
+  <!-- Arrow 3→5 bottom path -->
+  <path d="M 392 182 L 392 210 L 542 210 L 542 182" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.5"/>
+
+  <!-- Node 4: Gmail -->
+  <rect x="492" y="110" width="100" height="72" rx="14" fill="url(#nodeGrad4)" filter="url(#nodeShadow)"/>
+  <rect x="492" y="110" width="100" height="72" rx="14" fill="none" stroke="#fca5a5" stroke-width="1.5" opacity="0.6"/>
+  <text x="542" y="137" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">📧</text>
+  <text x="542" y="168" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">Gmail</text>
+  <text x="542" y="180" font-family="system-ui,sans-serif" font-size="8" fill="#fecaca" text-anchor="middle">Send Email 1</text>
+
+  <!-- Arrow 4→Wait -->
+  <line x1="594" y1="146" x2="638" y2="146" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2" opacity="0.8" marker-end="url(#arrowhead)"/>
+
+  <!-- Node 5: Wait -->
+  <rect x="642" y="110" width="100" height="72" rx="14" fill="url(#nodeGrad5)" filter="url(#nodeShadow)"/>
+  <rect x="642" y="110" width="100" height="72" rx="14" fill="none" stroke="#c4b5fd" stroke-width="1.5" opacity="0.6"/>
+  <text x="692" y="137" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">⏰</text>
+  <text x="692" y="168" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">Wait</text>
+  <text x="692" y="180" font-family="system-ui,sans-serif" font-size="8" fill="#ddd6fe" text-anchor="middle">3 days</text>
+
+  <!-- Row 2 nodes: Follow-up sequence -->
+  <!-- Arrow Wait→Gmail2 (down then right) -->
+  <path d="M 692 182 L 692 240 L 592 240 L 592 260" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4,2" opacity="0.7" marker-end="url(#arrowhead)"/>
+
+  <!-- Node 6: Gmail 2 -->
+  <rect x="542" y="264" width="100" height="72" rx="14" fill="url(#nodeGrad4)" filter="url(#nodeShadow)"/>
+  <rect x="542" y="264" width="100" height="72" rx="14" fill="none" stroke="#fca5a5" stroke-width="1.5" opacity="0.6"/>
+  <text x="592" y="291" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">📧</text>
+  <text x="592" y="322" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">Gmail</text>
+  <text x="592" y="334" font-family="system-ui,sans-serif" font-size="8" fill="#fecaca" text-anchor="middle">Follow-up #2</text>
+
+  <!-- Arrow Gmail2→Sheets update -->
+  <line x1="542" y1="300" x2="498" y2="300" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,2" opacity="0.7" marker-end="url(#arrowhead)"/>
+
+  <!-- Node 7: Update Sheets -->
+  <rect x="392" y="264" width="100" height="72" rx="14" fill="url(#nodeGrad2)" filter="url(#nodeShadow)"/>
+  <rect x="392" y="264" width="100" height="72" rx="14" fill="none" stroke="#6ee7b7" stroke-width="1.5" opacity="0.6"/>
+  <text x="442" y="291" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">✅</text>
+  <text x="442" y="322" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">Update Status</text>
+  <text x="442" y="334" font-family="system-ui,sans-serif" font-size="8" fill="#a7f3d0" text-anchor="middle">Mark Nurtured</text>
+
+  <!-- Connection line from node7 to Slack notify -->
+  <line x1="392" y1="300" x2="348" y2="300" stroke="#10b981" stroke-width="2" stroke-dasharray="4,2" opacity="0.7" marker-end="url(#arrowhead)"/>
+
+  <!-- Node 8: Slack notify -->
+  <rect x="242" y="264" width="100" height="72" rx="14" fill="url(#nodeGrad1)" filter="url(#nodeShadow)"/>
+  <rect x="242" y="264" width="100" height="72" rx="14" fill="none" stroke="#7dd3fc" stroke-width="1.5" opacity="0.6"/>
+  <text x="292" y="291" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">💬</text>
+  <text x="292" y="322" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle" font-weight="700">Slack</text>
+  <text x="292" y="334" font-family="system-ui,sans-serif" font-size="8" fill="#bae6fd" text-anchor="middle">Notify Team</text>
+
+  <!-- Stats panel on left -->
+  <rect x="42" y="264" width="186" height="72" rx="12" fill="#0d1f2d" opacity="0.8"/>
+  <rect x="42" y="264" width="186" height="72" rx="12" fill="none" stroke="#0ea5e9" stroke-width="1" opacity="0.3"/>
+  <text x="135" y="285" font-family="system-ui,sans-serif" font-size="9" fill="#67e3f9" text-anchor="middle" font-weight="600">WORKFLOW STATS</text>
+  <text x="60" y="303" font-family="system-ui,sans-serif" font-size="9" fill="#8892b0">Leads processed</text>
+  <text x="218" y="303" font-family="system-ui,sans-serif" font-size="12" fill="#34d399" text-anchor="end" font-weight="700">4,832</text>
+  <text x="60" y="320" font-family="system-ui,sans-serif" font-size="9" fill="#8892b0">Open rate</text>
+  <text x="218" y="320" font-family="system-ui,sans-serif" font-size="12" fill="#34d399" text-anchor="end" font-weight="700">68.4%</text>
+  <text x="60" y="337" font-family="system-ui,sans-serif" font-size="9" fill="#8892b0">Conversion</text>
+  <text x="218" y="337" font-family="system-ui,sans-serif" font-size="12" fill="#34d399" text-anchor="end" font-weight="700">12.1%</text>
+
+  <!-- Badge row -->
+  <rect x="248" y="400" width="66" height="22" rx="11" fill="#0ea5e9" opacity="0.25"/>
+  <rect x="248" y="400" width="66" height="22" rx="11" fill="none" stroke="#0ea5e9" stroke-width="1" opacity="0.7"/>
+  <text x="281" y="415" font-family="system-ui,sans-serif" font-size="9" fill="#7dd3fc" text-anchor="middle" font-weight="600">n8n Workflow</text>
+
+  <rect x="322" y="400" width="80" height="22" rx="11" fill="#10b981" opacity="0.2"/>
+  <rect x="322" y="400" width="80" height="22" rx="11" fill="none" stroke="#10b981" stroke-width="1" opacity="0.6"/>
+  <text x="362" y="415" font-family="system-ui,sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle" font-weight="600">No-Code Ready</text>
+
+  <rect x="410" y="400" width="90" height="22" rx="11" fill="#f59e0b" opacity="0.2"/>
+  <rect x="410" y="400" width="90" height="22" rx="11" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+  <text x="455" y="415" font-family="system-ui,sans-serif" font-size="9" fill="#fcd34d" text-anchor="middle" font-weight="600">Gmail + Sheets</text>
+
+  <rect x="508" y="400" width="80" height="22" rx="11" fill="#8b5cf6" opacity="0.2"/>
+  <rect x="508" y="400" width="80" height="22" rx="11" fill="none" stroke="#8b5cf6" stroke-width="1" opacity="0.5"/>
+  <text x="548" y="415" font-family="system-ui,sans-serif" font-size="9" fill="#c4b5fd" text-anchor="middle" font-weight="600">7-Day Drip</text>
+
+  <!-- n8n logo hint bottom right -->
+  <rect x="660" y="395" width="108" height="32" rx="8" fill="#0a1628" opacity="0.7"/>
+  <rect x="660" y="395" width="108" height="32" rx="8" fill="none" stroke="#10b981" stroke-width="1" opacity="0.4"/>
+  <text x="670" y="415" font-family="system-ui,sans-serif" font-size="18" fill="#10b981" font-weight="900">n8n</text>
+  <text x="700" y="415" font-family="system-ui,sans-serif" font-size="10" fill="#6ee7b7"> workflow</text>
+</svg>

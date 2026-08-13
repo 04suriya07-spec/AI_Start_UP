@@ -1,0 +1,98 @@
+<!-- Subject line suggestion: "Quick hello from us, {{first_name}}" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Email</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f4f6f9; color: #333; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 48px; text-align: center; }
+    .logo-area { width: 60px; height: 60px; background: rgba(255,255,255,0.15); border-radius: 12px; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; }
+    .logo-text { color: #fff; font-size: 24px; font-weight: 700; }
+    .header h1 { color: #fff; font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+    .header p { color: rgba(255,255,255,0.7); margin-top: 8px; font-size: 14px; }
+    .body { padding: 40px 48px; }
+    .greeting { font-size: 20px; font-weight: 600; color: #1a1a2e; margin-bottom: 16px; }
+    .intro { font-size: 15px; line-height: 1.7; color: #555; margin-bottom: 28px; }
+    .value-box { background: #f8f9ff; border-left: 4px solid #4f46e5; border-radius: 0 8px 8px 0; padding: 20px 24px; margin-bottom: 28px; }
+    .value-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: #4f46e5; font-weight: 700; margin-bottom: 12px; }
+    .value-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .value-item:last-child { margin-bottom: 0; }
+    .check { color: #4f46e5; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .value-item span { font-size: 14px; color: #444; line-height: 1.5; }
+    .cta-section { text-align: center; margin: 32px 0; }
+    .cta-btn { display: inline-block; background: #4f46e5; color: #fff; text-decoration: none; padding: 14px 36px; border-radius: 8px; font-size: 15px; font-weight: 600; letter-spacing: 0.2px; transition: background 0.2s; }
+    .cta-sub { margin-top: 10px; font-size: 12px; color: #999; }
+    .divider { border: none; border-top: 1px solid #eee; margin: 28px 0; }
+    .closing { font-size: 15px; color: #555; line-height: 1.7; }
+    .signature { margin-top: 20px; }
+    .sig-name { font-weight: 600; color: #1a1a2e; font-size: 15px; }
+    .sig-title { font-size: 13px; color: #888; }
+    .footer { background: #f8f9fb; border-top: 1px solid #eee; padding: 24px 48px; text-align: center; }
+    .footer p { font-size: 12px; color: #aaa; line-height: 1.6; }
+    .footer a { color: #4f46e5; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="logo-area">
+        <span class="logo-text">YC</span>
+      </div>
+      <h1>Welcome to Your Company</h1>
+      <p>We're glad you're here</p>
+    </div>
+
+    <div class="body">
+      <p class="greeting">Hi {{first_name}},</p>
+      <p class="intro">
+        Thanks for reaching out — I noticed you're with <strong>{{company}}</strong>, and I wanted to personally welcome you and share a bit about what we've been building.
+      </p>
+
+      <div class="value-box">
+        <h3>What you get access to</h3>
+        <div class="value-item">
+          <span class="check">✓</span>
+          <span>AI-powered automation that saves your team 10+ hours per week</span>
+        </div>
+        <div class="value-item">
+          <span class="check">✓</span>
+          <span>Seamless integration with your existing tools — no rip and replace</span>
+        </div>
+        <div class="value-item">
+          <span class="check">✓</span>
+          <span>Dedicated onboarding support and a 30-day results guarantee</span>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <a href="https://calendly.com/your-link" class="cta-btn">Book a 15-Minute Call</a>
+        <p class="cta-sub">No sales pitch — just a quick intro to see if we're a fit</p>
+      </div>
+
+      <hr class="divider" />
+
+      <p class="closing">
+        If you have any questions in the meantime, just reply to this email. I read every response personally.
+      </p>
+
+      <div class="signature">
+        <p class="sig-name">Alex Johnson</p>
+        <p class="sig-title">Head of Growth · Your Company</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>
+        You're receiving this because you signed up at yourcompany.com.<br />
+        <a href="{{unsubscribe_url}}">Unsubscribe</a> &nbsp;·&nbsp;
+        <a href="{{privacy_url}}">Privacy Policy</a><br />
+        123 Main Street, San Francisco, CA 94105
+      </p>
+    </div>
+  </div>
+</body>
+</html>

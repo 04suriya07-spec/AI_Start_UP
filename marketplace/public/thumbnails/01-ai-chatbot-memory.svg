@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0c29"/>
+      <stop offset="50%" style="stop-color:#302b63"/>
+      <stop offset="100%" style="stop-color:#24243e"/>
+    </linearGradient>
+    <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="userBubble" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4776e6"/>
+      <stop offset="100%" style="stop-color:#8e54e9"/>
+    </linearGradient>
+    <linearGradient id="brainGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a855f7"/>
+      <stop offset="100%" style="stop-color:#6366f1"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Dot grid pattern -->
+  <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#ffffff" opacity="0.07"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#dots)"/>
+
+  <!-- Sidebar -->
+  <rect x="30" y="60" width="160" height="320" rx="12" fill="url(#sidebarGrad)" opacity="0.9"/>
+  <rect x="30" y="60" width="160" height="320" rx="12" fill="none" stroke="#4776e6" stroke-width="1" opacity="0.4"/>
+
+  <!-- Sidebar header -->
+  <text x="110" y="90" font-family="system-ui,sans-serif" font-size="11" fill="#8892b0" text-anchor="middle">CONVERSATIONS</text>
+  <line x1="45" y1="98" x2="175" y2="98" stroke="#4776e6" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Sidebar conversation items -->
+  <rect x="42" y="106" width="136" height="36" rx="8" fill="#4776e6" opacity="0.25"/>
+  <circle cx="58" cy="124" r="8" fill="#8e54e9" opacity="0.8"/>
+  <rect x="72" y="115" width="80" height="7" rx="3" fill="#ccd6f6" opacity="0.8"/>
+  <rect x="72" y="126" width="55" height="5" rx="2" fill="#8892b0" opacity="0.6"/>
+
+  <circle cx="58" cy="161" r="8" fill="#4776e6" opacity="0.6"/>
+  <rect x="72" y="152" width="70" height="7" rx="3" fill="#8892b0" opacity="0.5"/>
+  <rect x="72" y="163" width="45" height="5" rx="2" fill="#8892b0" opacity="0.3"/>
+
+  <circle cx="58" cy="196" r="8" fill="#6366f1" opacity="0.6"/>
+  <rect x="72" y="187" width="75" height="7" rx="3" fill="#8892b0" opacity="0.5"/>
+  <rect x="72" y="198" width="50" height="5" rx="2" fill="#8892b0" opacity="0.3"/>
+
+  <circle cx="58" cy="231" r="8" fill="#8e54e9" opacity="0.5"/>
+  <rect x="72" y="222" width="65" height="7" rx="3" fill="#8892b0" opacity="0.4"/>
+  <rect x="72" y="233" width="40" height="5" rx="2" fill="#8892b0" opacity="0.25"/>
+
+  <!-- Main chat area -->
+  <rect x="205" y="60" width="400" height="320" rx="12" fill="#0d1117" opacity="0.7"/>
+  <rect x="205" y="60" width="400" height="320" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Chat header -->
+  <rect x="205" y="60" width="400" height="44" rx="12" fill="#161b22" opacity="0.9"/>
+  <rect x="205" y="92" width="400" height="12" fill="#161b22" opacity="0.9"/>
+  <circle cx="230" cy="82" r="8" fill="#8e54e9" opacity="0.9"/>
+  <text x="246" y="87" font-family="system-ui,sans-serif" font-size="12" fill="#ccd6f6" font-weight="600">Memory Assistant</text>
+  <circle cx="580" cy="82" r="4" fill="#3fb950"/>
+  <text x="590" y="86" font-family="system-ui,sans-serif" font-size="10" fill="#3fb950">online</text>
+
+  <!-- User message bubble -->
+  <rect x="310" y="120" width="270" height="44" rx="18" fill="url(#userBubble)" opacity="0.9"/>
+  <text x="325" y="140" font-family="system-ui,sans-serif" font-size="11" fill="white">What did we discuss last week?</text>
+  <text x="325" y="155" font-family="system-ui,sans-serif" font-size="9" fill="#ccd6f6" opacity="0.7">You · 2:34 PM</text>
+
+  <!-- AI message bubble -->
+  <rect x="220" y="178" width="290" height="64" rx="18" fill="#1c2333" opacity="0.95"/>
+  <rect x="220" y="178" width="290" height="64" rx="18" fill="none" stroke="#30363d" stroke-width="1"/>
+  <text x="236" y="197" font-family="system-ui,sans-serif" font-size="11" fill="#ccd6f6">Based on our previous conversation,</text>
+  <text x="236" y="212" font-family="system-ui,sans-serif" font-size="11" fill="#ccd6f6">you were working on a React app</text>
+  <text x="236" y="227" font-family="system-ui,sans-serif" font-size="11" fill="#ccd6f6">with authentication... 🧠</text>
+  <text x="236" y="237" font-family="system-ui,sans-serif" font-size="9" fill="#8892b0">AI · 2:34 PM</text>
+
+  <!-- User message 2 -->
+  <rect x="330" y="258" width="250" height="32" rx="16" fill="url(#userBubble)" opacity="0.85"/>
+  <text x="345" y="278" font-family="system-ui,sans-serif" font-size="11" fill="white">Yes! Can you help me finish it?</text>
+
+  <!-- AI typing indicator -->
+  <rect x="220" y="303" width="80" height="32" rx="16" fill="#1c2333" opacity="0.9"/>
+  <rect x="220" y="303" width="80" height="32" rx="16" fill="none" stroke="#30363d" stroke-width="1"/>
+  <circle cx="245" cy="319" r="4" fill="#8892b0" opacity="0.6"/>
+  <circle cx="260" cy="319" r="4" fill="#8892b0" opacity="0.8"/>
+  <circle cx="275" cy="319" r="4" fill="#8892b0" opacity="0.6"/>
+
+  <!-- Input area -->
+  <rect x="205" y="358" width="400" height="22" rx="0" fill="#161b22" opacity="0.9"/>
+  <rect x="215" y="361" width="360" height="16" rx="8" fill="#0d1117" opacity="0.8"/>
+  <rect x="215" y="361" width="360" height="16" rx="8" fill="none" stroke="#30363d" stroke-width="0.5"/>
+  <text x="228" y="373" font-family="system-ui,sans-serif" font-size="9" fill="#484f58">Type a message...</text>
+
+  <!-- Brain Icon (top right) -->
+  <circle cx="670" cy="130" r="45" fill="url(#brainGlow)" opacity="0.15" filter="url(#softGlow)"/>
+  <circle cx="670" cy="130" r="32" fill="url(#brainGlow)" opacity="0.2"/>
+  <!-- Brain shape simplified -->
+  <ellipse cx="660" cy="125" rx="18" ry="16" fill="none" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+  <ellipse cx="680" cy="125" rx="18" ry="16" fill="none" stroke="#a855f7" stroke-width="2.5" filter="url(#glow)"/>
+  <line x1="670" y1="109" x2="670" y2="141" stroke="#a855f7" stroke-width="2" opacity="0.6"/>
+  <!-- Brain lobes -->
+  <path d="M 648 118 Q 644 112 650 108" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.7"/>
+  <path d="M 648 128 Q 642 132 648 136" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.7"/>
+  <path d="M 692 118 Q 696 112 690 108" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.7"/>
+  <path d="M 692 128 Q 698 132 692 136" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.7"/>
+  <!-- Memory connections -->
+  <circle cx="635" cy="100" r="3" fill="#818cf8" opacity="0.8"/>
+  <circle cx="705" cy="155" r="3" fill="#818cf8" opacity="0.8"/>
+  <circle cx="640" cy="160" r="2.5" fill="#c084fc" opacity="0.6"/>
+  <circle cx="700" cy="100" r="2.5" fill="#c084fc" opacity="0.6"/>
+  <line x1="638" y1="103" x2="648" y2="112" stroke="#818cf8" stroke-width="1" opacity="0.5"/>
+  <line x1="702" y1="152" x2="692" y2="135" stroke="#818cf8" stroke-width="1" opacity="0.5"/>
+
+  <!-- Memory label -->
+  <text x="670" y="170" font-family="system-ui,sans-serif" font-size="10" fill="#c084fc" text-anchor="middle" opacity="0.9">MEMORY</text>
+
+  <!-- Circuit decorations top-right area -->
+  <line x1="620" y1="60" x2="740" y2="60" stroke="#4776e6" stroke-width="0.5" opacity="0.3"/>
+  <line x1="740" y1="60" x2="740" y2="200" stroke="#4776e6" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="740" cy="200" r="3" fill="#4776e6" opacity="0.4"/>
+  <circle cx="620" cy="60" r="3" fill="#4776e6" opacity="0.4"/>
+
+  <!-- Stats panel -->
+  <rect x="620" y="215" width="155" height="155" rx="12" fill="#0d1117" opacity="0.7"/>
+  <rect x="620" y="215" width="155" height="155" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+  <text x="698" y="238" font-family="system-ui,sans-serif" font-size="10" fill="#8892b0" text-anchor="middle">MEMORY STATS</text>
+
+  <text x="636" y="262" font-family="system-ui,sans-serif" font-size="9" fill="#8892b0">Conversations</text>
+  <text x="760" y="262" font-family="system-ui,sans-serif" font-size="12" fill="#818cf8" text-anchor="end" font-weight="700">247</text>
+
+  <text x="636" y="284" font-family="system-ui,sans-serif" font-size="9" fill="#8892b0">Memories stored</text>
+  <text x="760" y="284" font-family="system-ui,sans-serif" font-size="12" fill="#a855f7" text-anchor="end" font-weight="700">1,432</text>
+
+  <text x="636" y="306" font-family="system-ui,sans-serif" font-size="9" fill="#8892b0">Context window</text>
+  <text x="760" y="306" font-family="system-ui,sans-serif" font-size="12" fill="#6366f1" text-anchor="end" font-weight="700">128k</text>
+
+  <!-- Mini bar chart -->
+  <rect x="636" y="335" width="12" height="20" rx="2" fill="#4776e6" opacity="0.6"/>
+  <rect x="652" y="326" width="12" height="29" rx="2" fill="#6366f1" opacity="0.7"/>
+  <rect x="668" y="320" width="12" height="35" rx="2" fill="#8e54e9" opacity="0.8"/>
+  <rect x="684" y="315" width="12" height="40" rx="2" fill="#a855f7" opacity="0.9"/>
+  <rect x="700" y="310" width="12" height="45" rx="2" fill="#c084fc"/>
+  <rect x="716" y="318" width="12" height="37" rx="2" fill="#8e54e9" opacity="0.8"/>
+  <rect x="732" y="325" width="12" height="30" rx="2" fill="#6366f1" opacity="0.7"/>
+  <text x="698" y="368" font-family="system-ui,sans-serif" font-size="8" fill="#8892b0" text-anchor="middle">Daily usage</text>
+
+  <!-- Title section -->
+  <text x="400" y="408" font-family="system-ui,sans-serif" font-size="28" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">AI Chatbot with Memory</text>
+
+  <!-- Subtitle -->
+  <text x="400" y="428" font-family="system-ui,sans-serif" font-size="13" fill="#8892b0" text-anchor="middle">Persistent context across every conversation</text>
+
+  <!-- Tech badges -->
+  <rect x="190" y="435" width="70" height="20" rx="10" fill="#4776e6" opacity="0.3"/>
+  <rect x="190" y="435" width="70" height="20" rx="10" fill="none" stroke="#4776e6" stroke-width="1" opacity="0.6"/>
+  <text x="225" y="449" font-family="system-ui,sans-serif" font-size="9" fill="#a5b4fc" text-anchor="middle">Next.js</text>
+
+  <rect x="268" y="435" width="66" height="20" rx="10" fill="#10b981" opacity="0.2"/>
+  <rect x="268" y="435" width="66" height="20" rx="10" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="301" y="449" font-family="system-ui,sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">OpenAI</text>
+
+  <rect x="342" y="435" width="72" height="20" rx="10" fill="#06b6d4" opacity="0.2"/>
+  <rect x="342" y="435" width="72" height="20" rx="10" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.5"/>
+  <text x="378" y="449" font-family="system-ui,sans-serif" font-size="9" fill="#67e8f9" text-anchor="middle">Supabase</text>
+
+  <rect x="422" y="435" width="90" height="20" rx="10" fill="#a855f7" opacity="0.2"/>
+  <rect x="422" y="435" width="90" height="20" rx="10" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+  <text x="467" y="449" font-family="system-ui,sans-serif" font-size="9" fill="#d8b4fe" text-anchor="middle">Persistent Memory</text>
+
+  <rect x="520" y="435" width="96" height="20" rx="10" fill="#f59e0b" opacity="0.2"/>
+  <rect x="520" y="435" width="96" height="20" rx="10" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+  <text x="568" y="449" font-family="system-ui,sans-serif" font-size="9" fill="#fcd34d" text-anchor="middle">TypeScript</text>
+</svg>

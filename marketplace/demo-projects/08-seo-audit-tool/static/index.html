@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Audit Tool</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+      --green-bg: #052e16;
+      --yellow-bg: #1c1700;
+      --red-bg: #1c0a0a;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ---- Layout ---- */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0;
+    }
+    header .inner {
+      max-width: 900px; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    header .logo {
+      width: 36px; height: 36px; background: var(--blue);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    header h1 { font-size: 1.25rem; font-weight: 700; }
+    header p { font-size: .8rem; color: var(--muted); }
+
+    /* ---- Hero / Input ---- */
+    .hero {
+      text-align: center; padding: 3.5rem 1.5rem 2rem;
+    }
+    .hero h2 { font-size: 2rem; font-weight: 800; margin-bottom: .5rem; }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 2rem; }
+
+    .search-box {
+      display: flex; gap: .75rem; max-width: 640px; margin: 0 auto;
+    }
+    .search-box input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: .8rem 1.1rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-box input:focus { border-color: var(--blue); }
+    .search-box input::placeholder { color: var(--muted); }
+    .btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: .8rem 1.75rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--blue-dark); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* ---- Spinner ---- */
+    .spinner-wrap {
+      display: none; text-align: center; padding: 3rem 0;
+    }
+    .spinner {
+      width: 44px; height: 44px;
+      border: 4px solid var(--border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner-wrap p { color: var(--muted); }
+
+    /* ---- Results ---- */
+    #results { display: none; padding-bottom: 4rem; }
+
+    /* Score gauge */
+    .score-section {
+      display: flex; align-items: center; gap: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .gauge-wrap { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+    .gauge-wrap svg { transform: rotate(-90deg); }
+    .gauge-label {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .gauge-number { font-size: 2rem; font-weight: 800; line-height: 1; }
+    .gauge-sub { font-size: .7rem; color: var(--muted); margin-top: 2px; }
+    .score-meta h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .4rem; }
+    .score-meta p { color: var(--muted); font-size: .9rem; margin-bottom: .8rem; }
+    .meta-chips { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .chip {
+      background: rgba(59,130,246,.15);
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .25rem .7rem;
+      border-radius: 99px;
+    }
+
+    /* Checks grid */
+    .section-title {
+      font-size: 1.05rem; font-weight: 700;
+      margin-bottom: 1rem; color: var(--text);
+    }
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: .85rem;
+      margin-bottom: 2rem;
+    }
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      display: flex; gap: .85rem; align-items: flex-start;
+    }
+    .check-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .check-icon.pass  { background: var(--green-bg); color: var(--green); }
+    .check-icon.warning { background: var(--yellow-bg); color: var(--yellow); }
+    .check-icon.fail  { background: var(--red-bg); color: var(--red); }
+
+    .check-body h4 { font-size: .9rem; font-weight: 600; margin-bottom: .2rem; }
+    .check-body .value { font-size: .75rem; color: var(--muted); margin-bottom: .3rem; }
+    .check-body p { font-size: .82rem; color: #cbd5e1; line-height: 1.55; }
+
+    /* Status badge */
+    .badge {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .72rem; font-weight: 700;
+      padding: .15rem .55rem; border-radius: 99px;
+      text-transform: uppercase; letter-spacing: .04em;
+    }
+    .badge.pass    { background: var(--green-bg); color: var(--green); }
+    .badge.warning { background: var(--yellow-bg); color: var(--yellow); }
+    .badge.fail    { background: var(--red-bg); color: var(--red); }
+
+    /* Recommendations */
+    .rec-list { display: flex; flex-direction: column; gap: .85rem; }
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.3rem;
+    }
+    .rec-header { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; flex-wrap: wrap; }
+    .rec-header h4 { font-size: .95rem; font-weight: 700; }
+    .priority-badge {
+      font-size: .68rem; font-weight: 700;
+      padding: .18rem .55rem; border-radius: 99px;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .priority-high   { background: rgba(239,68,68,.15);  color: var(--red); }
+    .priority-medium { background: rgba(234,179,8,.15);  color: var(--yellow); }
+    .priority-low    { background: rgba(59,130,246,.15); color: var(--blue); }
+    .rec-desc { font-size: .87rem; color: #cbd5e1; line-height: 1.6; margin-bottom: .65rem; }
+    .rec-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .tag {
+      font-size: .72rem; color: var(--muted);
+      background: rgba(148,163,184,.1);
+      padding: .18rem .55rem; border-radius: 99px;
+    }
+
+    /* Error */
+    .error-box {
+      display: none;
+      background: var(--red-bg);
+      border: 1px solid rgba(239,68,68,.4);
+      color: #fca5a5;
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      max-width: 640px; margin: 0 auto 2rem;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 600px) {
+      .checks-grid { grid-template-columns: 1fr; }
+      .search-box { flex-direction: column; }
+      .score-section { flex-direction: column; text-align: center; }
+      .meta-chips { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="logo">🔍</div>
+    <div>
+      <h1>SEO Audit Tool</h1>
+      <p>AI-powered analysis & recommendations</p>
+    </div>
+  </div>
+</header>
+
+<div class="hero container">
+  <h2>Audit Any Website</h2>
+  <p>Get a full SEO report with AI recommendations in seconds.</p>
+  <div class="search-box">
+    <input
+      id="urlInput"
+      type="text"
+      placeholder="https://example.com"
+      autocomplete="off"
+    />
+    <button class="btn" id="auditBtn" onclick="runAudit()">Audit →</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="error-box" id="errorBox"></div>
+  <div class="spinner-wrap" id="spinner">
+    <div class="spinner"></div>
+    <p>Running SEO audit and generating AI recommendations…</p>
+  </div>
+
+  <div id="results">
+    <!-- Score section -->
+    <div class="score-section" id="scoreSection"></div>
+
+    <!-- Checks -->
+    <p class="section-title">Audit Checks</p>
+    <div class="checks-grid" id="checksGrid"></div>
+
+    <!-- Recommendations -->
+    <p class="section-title">AI Recommendations</p>
+    <div class="rec-list" id="recList"></div>
+  </div>
+</div>
+
+<script>
+  const STATUS_ICONS = { pass: "✅", warning: "⚠️", fail: "❌" };
+  const PRIORITY_ICONS = { high: "🔴", medium: "🟡", low: "🔵" };
+
+  function getScoreColor(score) {
+    if (score >= 80) return "#22c55e";
+    if (score >= 50) return "#eab308";
+    return "#ef4444";
+  }
+
+  function buildGauge(score) {
+    const r = 52, cx = 60, cy = 60;
+    const circ = 2 * Math.PI * r;
+    const dash = (score / 100) * circ;
+    const color = getScoreColor(score);
+    return `
+      <div class="gauge-wrap">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e293b" stroke-width="10"/>
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="10"
+            stroke-dasharray="${dash} ${circ}" stroke-linecap="round"/>
+        </svg>
+        <div class="gauge-label">
+          <span class="gauge-number" style="color:${color}">${score}</span>
+          <span class="gauge-sub">/ 100</span>
+        </div>
+      </div>`;
+  }
+
+  function renderScore(audit) {
+    const passCount  = audit.checks.filter(c => c.status === "pass").length;
+    const warnCount  = audit.checks.filter(c => c.status === "warning").length;
+    const failCount  = audit.checks.filter(c => c.status === "fail").length;
+    const label = audit.score >= 80 ? "Good" : audit.score >= 50 ? "Needs Work" : "Poor";
+
+    document.getElementById("scoreSection").innerHTML = `
+      ${buildGauge(audit.score)}
+      <div class="score-meta">
+        <h3>${label} — Score ${audit.score}/100</h3>
+        <p>${audit.url}</p>
+        <div class="meta-chips">
+          <span class="chip">✅ ${passCount} passed</span>
+          <span class="chip" style="background:rgba(234,179,8,.15);color:#eab308">⚠️ ${warnCount} warnings</span>
+          <span class="chip" style="background:rgba(239,68,68,.15);color:#ef4444">❌ ${failCount} failed</span>
+          <span class="chip">⏱ ${audit.load_time_ms}ms</span>
+          <span class="chip">📄 ${audit.word_count} words</span>
+        </div>
+      </div>`;
+  }
+
+  function renderChecks(checks) {
+    const grid = document.getElementById("checksGrid");
+    grid.innerHTML = checks.map(c => `
+      <div class="check-card">
+        <div class="check-icon ${c.status}">${STATUS_ICONS[c.status]}</div>
+        <div class="check-body">
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;">
+            <h4>${c.name}</h4>
+            <span class="badge ${c.status}">${c.status}</span>
+          </div>
+          <div class="value">${c.value}</div>
+          <p>${c.message}</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderRecs(recs) {
+    const list = document.getElementById("recList");
+    list.innerHTML = recs.map(r => `
+      <div class="rec-card">
+        <div class="rec-header">
+          <span class="priority-badge priority-${r.priority}">${PRIORITY_ICONS[r.priority]} ${r.priority}</span>
+          <h4>${r.title}</h4>
+        </div>
+        <p class="rec-desc">${r.description}</p>
+        <div class="rec-tags">
+          <span class="tag">Effort: ${r.effort}</span>
+          <span class="tag">Impact: ${r.impact}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function runAudit() {
+    const url = document.getElementById("urlInput").value.trim();
+    if (!url) return;
+
+    const btn = document.getElementById("auditBtn");
+    const spinner = document.getElementById("spinner");
+    const results = document.getElementById("results");
+    const errorBox = document.getElementById("errorBox");
+
+    btn.disabled = true;
+    spinner.style.display = "block";
+    results.style.display = "none";
+    errorBox.style.display = "none";
+
+    try {
+      const res = await fetch("/audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.detail || "Audit failed");
+      }
+
+      const report = await res.json();
+
+      renderScore(report.audit);
+      renderChecks(report.audit.checks);
+      renderRecs(report.recommendations);
+
+      results.style.display = "block";
+      results.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      errorBox.textContent = "❌ " + err.message;
+      errorBox.style.display = "block";
+    } finally {
+      spinner.style.display = "none";
+      btn.disabled = false;
+    }
+  }
+
+  // Allow Enter key to trigger audit
+  document.getElementById("urlInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") runAudit();
+  });
+</script>
+</body>
+</html>

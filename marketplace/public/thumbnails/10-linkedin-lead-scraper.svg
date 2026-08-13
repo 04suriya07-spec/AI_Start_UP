@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00001a"/>
+      <stop offset="50%" style="stop-color:#001433"/>
+      <stop offset="100%" style="stop-color:#000d2b"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="liBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0a66c2"/>
+      <stop offset="100%" style="stop-color:#0077b5"/>
+    </linearGradient>
+    <linearGradient id="csvGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a2f1a"/>
+      <stop offset="100%" style="stop-color:#0d1f0d"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0a66c2"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="blueGlow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#10b981" opacity="0.9"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Dot pattern -->
+  <pattern id="dots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="0.8" fill="#0a66c2" opacity="0.12"/>
+  </pattern>
+  <rect width="800" height="450" fill="url(#dots)"/>
+
+  <!-- LinkedIn logo huge background -->
+  <circle cx="680" cy="100" r="70" fill="#0a66c2" opacity="0.05"/>
+  <text x="680" y="125" font-family="system-ui,sans-serif" font-size="60" fill="#0a66c2" text-anchor="middle" opacity="0.1" font-weight="900">in</text>
+
+  <!-- Card 1 (back, left offset) -->
+  <rect x="42" y="100" width="220" height="130" rx="12" fill="url(#cardGrad)" filter="url(#shadow)" transform="rotate(-4 152 165)"/>
+
+  <!-- Card 2 (middle, slight rotation) -->
+  <rect x="62" y="88" width="220" height="130" rx="12" fill="url(#cardGrad)" filter="url(#shadow)" transform="rotate(-1 172 153)"/>
+
+  <!-- Card 3 (front, no rotation) -->
+  <rect x="78" y="76" width="220" height="130" rx="12" fill="url(#cardGrad)" filter="url(#shadow)"/>
+
+  <!-- Card 3 content -->
+  <rect x="78" y="76" width="220" height="34" rx="12" fill="url(#liBlue)"/>
+  <rect x="78" y="96" width="220" height="14" fill="url(#liBlue)"/>
+
+  <!-- Avatar -->
+  <circle cx="100" cy="91" r="14" fill="#0a66c2"/>
+  <text x="100" y="96" font-family="system-ui,sans-serif" font-size="12" fill="white" text-anchor="middle">AS</text>
+
+  <text x="122" y="88" font-family="system-ui,sans-serif" font-size="10" fill="white" font-weight="700">Alex Smith</text>
+  <text x="122" y="100" font-family="system-ui,sans-serif" font-size="8" fill="#bfdbfe">VP Engineering</text>
+
+  <!-- Card body -->
+  <rect x="90" y="116" width="40" height="38" rx="4" fill="#e2e8f0"/>
+  <text x="110" y="140" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">👤</text>
+
+  <text x="140" y="127" font-family="system-ui,sans-serif" font-size="9" fill="#1e293b" font-weight="700">Alex Smith</text>
+  <text x="140" y="140" font-family="system-ui,sans-serif" font-size="8" fill="#64748b">VP of Engineering</text>
+  <text x="140" y="152" font-family="system-ui,sans-serif" font-size="8" fill="#0a66c2">TechCorp Inc.</text>
+  <text x="140" y="164" font-family="system-ui,sans-serif" font-size="7" fill="#94a3b8">San Francisco, CA</text>
+
+  <text x="90" y="184" font-family="system-ui,sans-serif" font-size="7" fill="#94a3b8">📧 a.smith@techcorp.com</text>
+  <text x="90" y="196" font-family="system-ui,sans-serif" font-size="7" fill="#94a3b8">🔗 linkedin.com/in/alexsmith</text>
+
+  <!-- Scraping indicator overlay -->
+  <rect x="78" y="76" width="220" height="130" rx="12" fill="none" stroke="#10b981" stroke-width="2" opacity="0.6"/>
+  <!-- Scanning animation line -->
+  <rect x="80" y="140" width="216" height="2" fill="#10b981" opacity="0.4"/>
+  <text x="276" y="136" font-family="system-ui,sans-serif" font-size="8" fill="#10b981" text-anchor="end">✓ extracted</text>
+
+  <!-- Card 4 below (second profile) -->
+  <rect x="78" y="226" width="220" height="120" rx="12" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <rect x="78" y="226" width="220" height="32" rx="12" fill="url(#liBlue)"/>
+  <rect x="78" y="245" width="220" height="13" fill="url(#liBlue)"/>
+  <circle cx="100" cy="240" r="13" fill="#0a66c2"/>
+  <text x="100" y="245" font-family="system-ui,sans-serif" font-size="11" fill="white" text-anchor="middle">MK</text>
+  <text x="122" y="237" font-family="system-ui,sans-serif" font-size="10" fill="white" font-weight="700">Maria Kim</text>
+  <text x="122" y="250" font-family="system-ui,sans-serif" font-size="8" fill="#bfdbfe">Head of Sales</text>
+  <text x="90" y="272" font-family="system-ui,sans-serif" font-size="9" fill="#1e293b" font-weight="700">Maria Kim</text>
+  <text x="90" y="284" font-family="system-ui,sans-serif" font-size="8" fill="#64748b">Head of Sales · StartupXYZ</text>
+  <text x="90" y="296" font-family="system-ui,sans-serif" font-size="7" fill="#94a3b8">📧 m.kim@startupxyz.io</text>
+  <text x="90" y="308" font-family="system-ui,sans-serif" font-size="7" fill="#94a3b8">🔗 New York, NY</text>
+  <text x="90" y="320" font-family="system-ui,sans-serif" font-size="7" fill="#94a3b8">500+ connections</text>
+  <rect x="78" y="226" width="220" height="120" rx="12" fill="none" stroke="#10b981" stroke-width="2" opacity="0.4"/>
+
+  <!-- Card 5 (third, partial) -->
+  <rect x="78" y="364" width="220" height="40" rx="12" fill="url(#cardGrad)" filter="url(#shadow)" opacity="0.7"/>
+  <rect x="78" y="364" width="220" height="30" rx="12" fill="url(#liBlue)" opacity="0.7"/>
+  <circle cx="100" cy="380" r="12" fill="#0a66c2" opacity="0.8"/>
+  <text x="100" y="384" font-family="system-ui,sans-serif" font-size="10" fill="white" text-anchor="middle">JT</text>
+  <text x="122" y="377" font-family="system-ui,sans-serif" font-size="9" fill="white" font-weight="700">James Torres</text>
+  <text x="122" y="390" font-family="system-ui,sans-serif" font-size="8" fill="#bfdbfe">CTO · CloudBase</text>
+  <rect x="78" y="364" width="220" height="40" rx="12" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Arrow -->
+  <line x1="318" y1="200" x2="380" y2="200" stroke="url(#arrowGrad)" stroke-width="3" marker-end="url(#arrowBlue)" opacity="0.9"/>
+  <text x="349" y="192" font-family="system-ui,sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">AI Enrich</text>
+  <text x="349" y="220" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">+email +phone</text>
+
+  <!-- CSV/Spreadsheet visualization -->
+  <rect x="392" y="66" width="366" height="340" rx="14" fill="#0f172a" opacity="0.95" filter="url(#shadow)"/>
+  <rect x="392" y="66" width="366" height="340" rx="14" fill="none" stroke="#0a66c2" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Spreadsheet header row -->
+  <rect x="392" y="66" width="366" height="30" rx="14" fill="#0a66c2" opacity="0.8"/>
+  <rect x="392" y="84" width="366" height="12" fill="#0a66c2" opacity="0.8"/>
+
+  <!-- Column headers -->
+  <text x="406" y="85" font-family="system-ui,sans-serif" font-size="8" fill="white" font-weight="700">NAME</text>
+  <text x="466" y="85" font-family="system-ui,sans-serif" font-size="8" fill="white" font-weight="700">TITLE</text>
+  <text x="546" y="85" font-family="system-ui,sans-serif" font-size="8" fill="white" font-weight="700">COMPANY</text>
+  <text x="626" y="85" font-family="system-ui,sans-serif" font-size="8" fill="white" font-weight="700">EMAIL</text>
+  <text x="716" y="85" font-family="system-ui,sans-serif" font-size="8" fill="white" font-weight="700">PHONE</text>
+
+  <!-- Row separator lines -->
+  <line x1="458" y1="96" x2="458" y2="400" stroke="#1e293b" stroke-width="1"/>
+  <line x1="538" y1="96" x2="538" y2="400" stroke="#1e293b" stroke-width="1"/>
+  <line x1="618" y1="96" x2="618" y2="400" stroke="#1e293b" stroke-width="1"/>
+  <line x1="706" y1="96" x2="706" y2="400" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Data rows -->
+  <!-- Row 1 highlight -->
+  <rect x="392" y="96" width="366" height="24" fill="#0a66c2" opacity="0.1"/>
+  <text x="406" y="112" font-family="system-ui,sans-serif" font-size="9" fill="#e2e8f0">Alex Smith</text>
+  <text x="466" y="112" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8">VP Engineering</text>
+  <text x="546" y="112" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8">TechCorp</text>
+  <text x="626" y="112" font-family="system-ui,sans-serif" font-size="8" fill="#10b981">a.smith@...</text>
+  <text x="716" y="112" font-family="system-ui,sans-serif" font-size="8" fill="#10b981">+1 415...</text>
+  <line x1="392" y1="120" x2="758" y2="120" stroke="#1e293b" stroke-width="0.8"/>
+
+  <!-- Rows 2-10 -->
+  <text x="406" y="136" font-family="system-ui,sans-serif" font-size="9" fill="#e2e8f0">Maria Kim</text>
+  <text x="466" y="136" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8">Head of Sales</text>
+  <text x="546" y="136" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8">StartupXYZ</text>
+  <text x="626" y="136" font-family="system-ui,sans-serif" font-size="8" fill="#10b981">m.kim@...</text>
+  <text x="716" y="136" font-family="system-ui,sans-serif" font-size="8" fill="#10b981">+1 212...</text>
+  <line x1="392" y1="144" x2="758" y2="144" stroke="#1e293b" stroke-width="0.8"/>
+
+  <text x="406" y="160" font-family="system-ui,sans-serif" font-size="9" fill="#e2e8f0">James Torres</text>
+  <text x="466" y="160" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8">CTO</text>
+  <text x="546" y="160" font-family="system-ui,sans-serif" font-size="8" fill="#94a3b8">CloudBase</text>
+  <text x="626" y="160" font-family="system-ui,sans-serif" font-size="8" fill="#10b981">j.torres@...</text>
+  <text x="716" y="160" font-family="system-ui,sans-serif" font-size="8" fill="#f59e0b">+1 650...</text>
+  <line x1="392" y1="168" x2="758" y2="168" stroke="#1e293b" stroke-width="0.8"/>
+
+  <!-- More rows (grayed out for depth) -->
+  <text x="406" y="184" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">Sarah Johnson</text>
+  <text x="466" y="184" font-family="system-ui,sans-serif" font-size="8" fill="#4b5563">Director of Mktg</text>
+  <text x="546" y="184" font-family="system-ui,sans-serif" font-size="8" fill="#4b5563">GrowthCo</text>
+  <text x="626" y="184" font-family="system-ui,sans-serif" font-size="8" fill="#6b7280">s.john@...</text>
+  <text x="716" y="184" font-family="system-ui,sans-serif" font-size="8" fill="#6b7280">—</text>
+  <line x1="392" y1="192" x2="758" y2="192" stroke="#1e293b" stroke-width="0.8"/>
+
+  <text x="406" y="208" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">Ryan Chen</text>
+  <text x="466" y="208" font-family="system-ui,sans-serif" font-size="8" fill="#4b5563">Founder &amp; CEO</text>
+  <text x="546" y="208" font-family="system-ui,sans-serif" font-size="8" fill="#4b5563">NexusAI</text>
+  <text x="626" y="208" font-family="system-ui,sans-serif" font-size="8" fill="#6b7280">r.chen@...</text>
+  <text x="716" y="208" font-family="system-ui,sans-serif" font-size="8" fill="#6b7280">—</text>
+  <line x1="392" y1="216" x2="758" y2="216" stroke="#1e293b" stroke-width="0.8"/>
+
+  <!-- Remaining rows as empty fill blocks for depth -->
+  <rect x="406" y="225" width="80" height="7" rx="3" fill="#1e293b" opacity="0.8"/>
+  <rect x="466" y="225" width="65" height="7" rx="3" fill="#1e293b" opacity="0.6"/>
+  <rect x="546" y="225" width="58" height="7" rx="3" fill="#1e293b" opacity="0.6"/>
+  <line x1="392" y1="240" x2="758" y2="240" stroke="#1e293b" stroke-width="0.8"/>
+
+  <rect x="406" y="249" width="75" height="7" rx="3" fill="#1e293b" opacity="0.7"/>
+  <rect x="466" y="249" width="70" height="7" rx="3" fill="#1e293b" opacity="0.5"/>
+  <rect x="546" y="249" width="54" height="7" rx="3" fill="#1e293b" opacity="0.5"/>
+  <rect x="626" y="249" width="50" height="7" rx="3" fill="#1e293b" opacity="0.5"/>
+  <line x1="392" y1="264" x2="758" y2="264" stroke="#1e293b" stroke-width="0.8"/>
+
+  <rect x="406" y="273" width="82" height="7" rx="3" fill="#1e293b" opacity="0.6"/>
+  <rect x="466" y="273" width="60" height="7" rx="3" fill="#1e293b" opacity="0.4"/>
+  <line x1="392" y1="288" x2="758" y2="288" stroke="#1e293b" stroke-width="0.8"/>
+
+  <!-- More faded rows -->
+  <rect x="406" y="297" width="70" height="7" rx="3" fill="#1e293b" opacity="0.5"/>
+  <line x1="392" y1="312" x2="758" y2="312" stroke="#1e293b" stroke-width="0.6"/>
+  <rect x="406" y="321" width="78" height="7" rx="3" fill="#1e293b" opacity="0.4"/>
+  <line x1="392" y1="336" x2="758" y2="336" stroke="#1e293b" stroke-width="0.6"/>
+  <rect x="406" y="345" width="66" height="7" rx="3" fill="#1e293b" opacity="0.3"/>
+  <line x1="392" y1="360" x2="758" y2="360" stroke="#1e293b" stroke-width="0.6"/>
+
+  <!-- Footer of spreadsheet -->
+  <rect x="392" y="370" width="366" height="36" rx="0" fill="#0a0f1e" opacity="0.9"/>
+  <rect x="392" y="394" width="366" height="12" rx="12" fill="#0a0f1e" opacity="0.9"/>
+  <text x="406" y="392" font-family="system-ui,sans-serif" font-size="9" fill="#6b7280">847 contacts exported · Filtered: VP+, Tech industry, USA</text>
+  <rect x="660" y="376" width="88" height="22" rx="6" fill="#0a66c2" opacity="0.8"/>
+  <text x="704" y="391" font-family="system-ui,sans-serif" font-size="8" fill="white" text-anchor="middle" font-weight="700">Export CSV ↓</text>
+
+  <!-- Title -->
+  <text x="400" y="425" font-family="system-ui,sans-serif" font-size="20" fill="white" text-anchor="middle" font-weight="800" letter-spacing="-0.5">LinkedIn Lead Scraper + AI Enrichment</text>
+
+  <!-- Badges -->
+  <rect x="196" y="433" width="72" height="18" rx="9" fill="#0a66c2" opacity="0.3"/>
+  <rect x="196" y="433" width="72" height="18" rx="9" fill="none" stroke="#0a66c2" stroke-width="1" opacity="0.6"/>
+  <text x="232" y="446" font-family="system-ui,sans-serif" font-size="8" fill="#93c5fd" text-anchor="middle">Python</text>
+
+  <rect x="276" y="433" width="90" height="18" rx="9" fill="#6366f1" opacity="0.2"/>
+  <rect x="276" y="433" width="90" height="18" rx="9" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5"/>
+  <text x="321" y="446" font-family="system-ui,sans-serif" font-size="8" fill="#a5b4fc" text-anchor="middle">Playwright</text>
+
+  <rect x="374" y="433" width="96" height="18" rx="9" fill="#10b981" opacity="0.2"/>
+  <rect x="374" y="433" width="96" height="18" rx="9" fill="none" stroke="#10b981" stroke-width="1" opacity="0.5"/>
+  <text x="422" y="446" font-family="system-ui,sans-serif" font-size="8" fill="#6ee7b7" text-anchor="middle">AI Enrichment</text>
+
+  <rect x="478" y="433" width="80" height="18" rx="9" fill="#f59e0b" opacity="0.2"/>
+  <rect x="478" y="433" width="80" height="18" rx="9" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+  <text x="518" y="446" font-family="system-ui,sans-serif" font-size="8" fill="#fcd34d" text-anchor="middle">CSV Export</text>
+</svg>
